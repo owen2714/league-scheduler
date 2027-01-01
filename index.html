@@ -2579,6 +2579,7 @@ function renderSchedule(){
         <button class="btn danger" onclick="clearSchedule()">Clear all regular-season games</button>
       </div>
       <div class="row" style="margin-top:8px;">
+        <button class="btn" onclick="openBestGames()">\u2b50 Best games of the season</button>
         <button class="btn" onclick="balanceScheduleNow()">\u2696\ufe0f Balance home/away</button>
         <button class="btn" onclick="randomizeMatchups()">🎯 Randomize all matchups</button>
         <button class="btn" onclick="shuffleWeeks()" title="Put the weeks in a random order (each week's games stay together)">🔀 Shuffle weeks</button>
@@ -7613,6 +7614,41 @@ function setLegacyEnabled(checked){
   t.legacy.enabled = checked;
   scheduleSave(); renderTab();
 }
+function seasonMovesHtml(season){
+  const moves=season.movements||[], tiers=season.tierChampions||[];
+  if(!moves.length&&!tiers.length) return '';
+  const line=(label,items)=>items.length?`<div style="margin-top:4px;"><strong>${label}:</strong> ${items.join(', ')}</div>`:'';
+  const champs=tiers.map(c=>{ const tier=c.tier||c.tierName||c.division; return esc(c.name||c.teamName)+(tier?` <span class="muted">(${esc(tier)})</span>`:''); });
+  if(!champs.length&&season.champion) champs.push(esc(season.champion.name));
+  const list=type=>moves.filter(m=>m.type===type).map(m=>`${esc(m.name)} <span class="muted">(${esc(m.from)} \u2192 ${esc(m.to)})</span>`);
+  return `<div style="font-size:12.5px;width:100%;">${line('\ud83c\udfc6 Champions',champs)}${line('\u2b06\ufe0f Promoted',list('promoted'))}${line('\u2b07\ufe0f Relegated',list('relegated'))}</div>`;
+}
+function rankBestGames(){
+  const t=App.current, reg=t.games.filter(isRegularSeasonGame), done=t.games.filter(g=>g.homeScore!=null&&!g.isTiebreakerGame&&teamById(g.home)&&teamById(g.away));
+  if(!done.length) return [];
+  const rows=standingsRows(t.teams,reg,false), cut=t.settings.playoffs.enabled?computeMadeSet(rows,reg).size:0;
+  const pos={}, pct={}; rows.forEach((r,i)=>{ pos[r.team.id]=i; pct[r.team.id]=computeRecord(r.team.id,reg).pct; });
+  const n=rows.length, last=Math.max(1,...reg.map(g=>g.week)), avg=done.reduce((a,g)=>a+g.homeScore+g.awayScore,0)/done.length||1;
+  // matters if either side finished near the playoff line or near the top
+  const weight=id=>Math.max(0, cut?1-Math.abs(pos[id]-(cut-0.5))/(n/2):0, 1-pos[id]/(n/3||1));
+  return done.map(g=>{
+    const margin=Math.abs(g.homeScore-g.awayScore), total=g.homeScore+g.awayScore;
+    const close=Math.max(0,1-margin/Math.max(1,avg*0.35)), quality=(pct[g.home]+pct[g.away])/2*0.5+Math.min(pct[g.home],pct[g.away])*0.5;
+    const late=g.isPlayoff?1:g.week/last, impact=late*(g.isPlayoff?1:(weight(g.home)+weight(g.away))/2);
+    const action=Math.min(1,total/(avg*1.6));
+    const score=Math.min(100,Math.round(100*(0.35*quality+0.25*close+0.22*impact+0.1*action+(g.ot?0.08:0))));
+    const why=[]; if(margin===0) why.push('tie'); else if(close>0.6) why.push('close finish'); if(g.ot) why.push(g.pk?'shootout':otLabel(g));
+    if(quality>0.55) why.push('two strong teams'); if(g.isPlayoff) why.push('playoff game'); else if(impact>0.4) why.push('shaped the season'); if(action>0.8) why.push('high scoring');
+    return {g,score,why:why.join(' \u00b7 ')};
+  }).sort((a,b)=>b.score-a.score);
+}
+function openBestGames(){
+  const list=rankBestGames().slice(0,25), t=App.current;
+  if(!list.length){ showToast('No completed games yet'); return; }
+  const rec=id=>formatRecord(computeRecord(id,t.games.filter(isRegularSeasonGame)));
+  openModal(`<div class="modal-head"><strong>Best games of the season</strong><button class="btn small" style="margin-left:auto;" onclick="closeModal()">\u2715 Close</button></div><div class="modal-body">${list.map((x,i)=>{ const g=x.g;
+    return `<div style="padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;" onclick="openGameModal('${g.id}')"><div style="display:flex;justify-content:space-between;"><span class="muted">#${i+1} \u00b7 ${g.isPlayoff?'Playoffs':'Week '+g.week}</span><strong>${x.score}</strong></div><div>${winName(g,g.away)} <span class="muted">(${rec(g.away)})</span> ${g.awayScore}</div><div>${winName(g,g.home)} <span class="muted">(${rec(g.home)})</span> ${g.homeScore}</div><div class="muted" style="font-size:11.5px;">${x.why}</div></div>`; }).join('')}</div>`);
+}
 function deleteLegacySeason(number){
   confirmAction('Delete season '+number+' from Legacy? Its titles and records come off the all-time totals. This cannot be undone.', ()=>{
     const L=App.current.legacy, season=L.seasons.find(x=>x.number===number); if(!season) return;
@@ -7936,7 +7972,7 @@ function renderLegacy(){
         ${season.champion?`<span class="pill">\ud83c\udfc6 ${esc(season.champion.name)}</span>`:(season.tierChampions?season.tierChampions.map(tc=>`<span class="pill">\ud83c\udfc6 ${esc(tc.tier)}: ${esc(tc.name)}</span>`).join(''):'<span class="pill muted">No champion recorded</span>')}
         ${season.runnerUp?`<span class="pill">\ud83e\udd48 ${esc(season.runnerUp.name)}</span>`:''}
         ${season.semifinalists && season.semifinalists.length?season.semifinalists.map(sf=>`<span class="pill">Semis: ${esc(sf.name)}</span>`).join(''):''}
-        ${season.movements && season.movements.length?`<span class="pill">${season.movements.filter(m=>m.type==='promoted').length} promoted \u00b7 ${season.movements.filter(m=>m.type==='relegated').length} relegated</span>`:''}
+        ${seasonMovesHtml(season)}
       </div>
     </div>
   `).join('') || `<div class="empty">No past seasons yet.</div>`;
