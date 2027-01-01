@@ -280,6 +280,40 @@
   .tbkey{font-weight:700; color:#bcd3ff;}
   .tbpos2{margin-top:6px; font-size:12px;}
   .pill.tbok{border-color:var(--accent2); color:var(--accent2);} .pill.tbwarn{border-color:var(--warn); color:var(--warn);}
+.st-card{overflow:auto!important;max-height:75vh;font-variant-numeric:tabular-nums;}
+.st-card th{top:0;} .st-card .team-cell{position:sticky;left:0;z-index:1;background:var(--panel);} .st-card th.team-cell{z-index:3;}
+.st-card tbody tr:nth-child(even) td{background-color:var(--panel);filter:brightness(1.08);}
+.form-pip{display:inline-block;width:15px;margin:0 1px;border-radius:3px;font-size:10px;font-weight:700;color:#fff;}
+.form-pip.fW{background:#1f8f4e;} .form-pip.fL{background:#c0392b;} .form-pip.fD{background:#6b7280;}
+.st-card .tn{display:inline-block;max-width:180px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;}
+@media(max-width:600px){.st-card .tn{max-width:30vw;}}
+.st-full{position:fixed;inset:0;z-index:90;overflow:auto;background:#0e1014;padding:calc(env(safe-area-inset-top,0px) + 8px) 8px calc(env(safe-area-inset-bottom,0px) + 8px);display:block;}
+.st-full .st-card{max-height:85vh;margin-bottom:10px;} .st-full .st-tools{margin-bottom:8px;}
+.sb-head{display:flex;justify-content:space-between;gap:8px;padding:10px 16px 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);border-bottom:1px solid rgba(255,255,255,.08);}
+.sb-head strong{color:var(--text);}
+.sb-seed{width:auto;height:auto;border-radius:0;background:none;box-shadow:none;color:var(--sub);font-size:13px;font-weight:700;min-width:16px;}
+.sb-place{background:none;border:none;border-radius:0;padding:0;margin-top:3px;color:var(--sub);font-weight:600;}
+.sb-team{min-height:0;} .sb-name{font-size:17px;} .sb-score{font-size:38px;}
+.modal-body .row>.pill{background:transparent;border:none;border-radius:0;padding:0 8px 0 0;color:var(--sub);text-transform:uppercase;letter-spacing:.06em;font-size:11px;}
+.pill.series-score{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:600;border-radius:6px;}
+.sb-lead:empty{display:none;}
+@media(max-width:480px){.modal-body .row>div{min-width:0;flex:1 1 130px;} .modal-body input:not([type=checkbox]):not([type=color]):not([type=range]){max-width:100%;min-width:0;}}
+@media(max-width:480px){.modal-body .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;} .modal-body .grid>*{min-width:0;} .modal-body input[type=date],.modal-body input[type=time],.modal-body input[type=number],.modal-body input:not([type]){width:100%;box-sizing:border-box;}}
+.mu-main{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;padding:14px 10px;}
+.mu-team{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-width:0;}
+.mu-logo{width:54px;height:54px;border-radius:50%;border:3px solid;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);}
+.mu-name{font-weight:800;font-size:14px;line-height:1.2;overflow-wrap:anywhere;}
+.mu-seed{color:var(--sub);font-size:11px;} .mu-meta{font-size:11px;color:var(--sub);} .mu-tag{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);opacity:.8;}
+.mu-mid{text-align:center;} .mu-scores{display:flex;gap:16px;justify-content:center;font-size:38px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;}
+.mu-score.lost{opacity:.45;} .mu-team.lost .mu-name,.mu-team.lost .mu-logo{opacity:.65;}
+.mu-status{margin-top:8px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+.mu-stats{border-top:1px solid rgba(255,255,255,.08);padding:6px 14px 10px;}
+.mu-stat{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding:4px 0;font-size:13px;font-weight:700;} .mu-stat span:last-child{text-align:right;}
+.mu-stat em{font-style:normal;font-weight:500;font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.08em;text-align:center;}
+.mu-edit{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;} .mu-edit>summary{cursor:pointer;font-weight:700;}
+@media(max-width:420px){.mu-scores{font-size:30px;gap:10px;} .mu-logo{width:44px;height:44px;font-size:13px;}}
+.mu-scores{gap:14px;align-items:center;} .mu-dash{opacity:.35;font-weight:400;font-size:.7em;}
+@media(max-width:420px){.mu-scores{gap:10px;}}
 </style>
 </head>
 <body>
@@ -916,6 +950,7 @@ function renderHome(){
           <div class="muted" style="font-size:12px;margin:6px 0;">${t.teams||0} teams \u00b7 updated ${new Date(t.updatedAt).toLocaleDateString()}</div>
           <div class="row">
             <button class="btn primary small" onclick="openTournament('${t.id}')">Open / Edit</button>
+            <button class="btn small" onclick="duplicateTournamentUI('${t.id}')">Duplicate</button>
             <button class="btn danger small" onclick="deleteTournamentUI('${t.id}')">Delete</button>
           </div>
         </div>
@@ -1252,6 +1287,12 @@ function renderSettings(){
 
     <div class="card">
       <h3>Schedule volume</h3>
+      <label class="row" style="gap:6px;align-items:center;"><input type="checkbox" ${s.noDivisions?'checked':''} onchange="setNoDivisions(this.checked)"> No divisions</label>
+      <details style="margin:6px 0;"><summary>Bulk set divisional game counts</summary>
+        <label>One per line: "Division or Conference - division games", optionally " - conference games"</label>
+        <textarea id="bulkDivGames" rows="4" placeholder="${esc((s.divisionNames[0]||'East'))} - 12\n${esc((s.conferenceNames||[])[0]||'West')} - 10 - 4"></textarea>
+        <button class="btn small" onclick="bulkDivisionGames()">Bulk set game counts</button>
+      </details>
       <div class="col">
         <label>Games per team (total)</label>
         <input type="number" min="0" value="${s.gamesPerTeam}" onchange="s=App.current.settings;s.gamesPerTeam=+this.value;scheduleSave();">
@@ -1259,6 +1300,8 @@ function renderSettings(){
         <input type="number" min="0" value="${s.divisionGamesPerTeam}" onchange="s=App.current.settings;s.divisionGamesPerTeam=+this.value;scheduleSave();">
         ${s.useConferences?`<label>Conference games per team</label>
         <input type="number" min="0" value="${s.conferenceGamesPerTeam}" onchange="s=App.current.settings;s.conferenceGamesPerTeam=+this.value;scheduleSave();">`:''}
+        <label class="row" style="align-items:center;gap:6px;">Byes per team (0 = as few as possible) <input type="number" min="0" max="10" style="width:70px;" value="${s.byesPerTeam||0}" onchange="App.current.settings.byesPerTeam=clamp(Math.round(+this.value)||0,0,10);scheduleSave();"></label>
+        <label class="row" style="align-items:center;"><input type="checkbox" ${s.noRepeatOpponents!==false?'checked':''} onchange="App.current.settings.noRepeatOpponents=this.checked;scheduleSave();"> No repeat opponent until every other team in that group has been played</label>
         <label class="row" style="align-items:center;"><input type="checkbox" ${s.shuffleScheduleOrder?'checked':''} onchange="s=App.current.settings;s.shuffleScheduleOrder=this.checked;scheduleSave();"> Shuffle schedule order when generating</label>
         <label>Schedule fairness</label>
         <select onchange="s=App.current.settings;s.scheduleFairness=this.value;scheduleSave();">
@@ -1317,6 +1360,7 @@ function renderSettings(){
         <label class="row" style="align-items:center;"><input type="checkbox" ${s.playoffs.otEnabledRegular?'checked':''} onchange="p=App.current.settings.playoffs;p.otEnabledRegular=this.checked;scheduleSave();"> OT allowed in regular season</label>
         <label class="row" style="align-items:center;"><input type="checkbox" ${s.playoffs.otEnabledPlayoffs?'checked':''} onchange="p=App.current.settings.playoffs;p.otEnabledPlayoffs=this.checked;scheduleSave();"> OT allowed in playoffs</label>
         <label class="row" style="align-items:center;"><input type="checkbox" ${s.playoffs.shootoutEnabledRegular?'checked':''} onchange="p=App.current.settings.playoffs;p.shootoutEnabledRegular=this.checked;scheduleSave();"> Shootout/PK allowed in regular season</label>
+        <label class="row" style="align-items:center;gap:6px;">% of overtime games that go to a shootout <input type="number" min="0" max="100" style="width:70px;" value="${s.playoffs.shootoutPct!=null?s.playoffs.shootoutPct:35}" onchange="App.current.settings.playoffs.shootoutPct=clamp(+this.value||0,0,100);scheduleSave();"></label>
         <label class="row" style="align-items:center;"><input type="checkbox" ${s.playoffs.shootoutEnabledPlayoffs?'checked':''} onchange="p=App.current.settings.playoffs;p.shootoutEnabledPlayoffs=this.checked;scheduleSave();"> Shootout/PK allowed in playoffs</label>
         <div class="muted" style="font-size:11px;">Playoffs never end in a tie regardless of these settings \u2014 if OT/shootout is off, one extra point decides it.</div>
       </div>
@@ -1325,6 +1369,9 @@ function renderSettings(){
     <div class="card">
       <h3>Tiebreakers (in order)</h3>
       <div id="tiebreakerList">${renderTiebreakers()}</div>
+      <button class="btn small" onclick="equalOvertimePoints()">Make overtime and shootout results worth the same as regulation</button>
+      ${renderCustomTiebreakers()}
+      ${renderTieRules()}
       <div class="muted" style="font-size:11px;margin-top:4px;">Drag to reorder.</div>
       <hr style="border-color:var(--line);margin:10px 0;">
       <label class="row" style="align-items:center;"><input type="checkbox" ${s.tiebreakerGame.enabled?'checked':''} onchange="s=App.current.settings;s.tiebreakerGame.enabled=this.checked;scheduleSave();renderTab();"> Enable "extra game" tiebreaker</label>
@@ -1354,10 +1401,12 @@ function renderSettings(){
     <div class="card">
       <h3>Standings columns to show</h3>
       <div class="row">
-        ${Object.entries({w:'W',l:'L',t:'T',otw:'OTW',otl:'OTL',pkw:'PK W',pkl:'PK L',pf:'PF',pa:'PA',diff:'Diff',pct:'Pct',compact:'Compact rec.',divRecord:'Division record',streak:'Streak',homeRec:'Home record',awayRec:'Away record'}).map(([k,label])=>`
-          <label class="row" style="align-items:center;gap:4px;"><input type="checkbox" ${s.standingsColumns[k]?'checked':''} onchange="s=App.current.settings;s.standingsColumns['${k}']=this.checked;scheduleSave();"> ${label}</label>
+        ${Object.entries({w:'W',l:'L',t:'T',otw:'OTW',otl:'OTL',pkw:'PK W',pkl:'PK L',pf:'PF',pa:'PA',diff:'Diff',pct:'Pct',compact:'Compact rec.',divRecord:'Division record',streak:'Streak',homeRec:'Home record',awayRec:'Away record',...EXTRA_STATS}).map(([k,label])=>`
+          <label class="row" style="align-items:center;gap:4px;"><input type="checkbox" ${s.standingsColumns[k]?'checked':''} onchange="s=App.current.settings;s.standingsColumns['${k}']=this.checked;scheduleSave();renderTab();"> ${label}</label>
         `).join('')}
       </div>
+      <label class="row" style="gap:4px;margin-top:8px;"><input type="checkbox" ${s.standingsAutoSort?'checked':''} onchange="App.current.settings.standingsAutoSort=this.checked;scheduleSave();renderTab();"> Order columns by tiebreaker order</label>
+      ${standingsColDefs().map(([k,l],i)=>`<div class="row" style="gap:6px;margin-top:4px;"><button class="btn small" onclick="moveStat(${i},-1)">\u2191</button><button class="btn small" onclick="moveStat(${i},1)">\u2193</button> ${l}</div>`).join('')}
     </div>
 
     <div class="card">
@@ -1365,6 +1414,9 @@ function renderSettings(){
       <div class="grid" style="grid-template-columns:1fr 1fr;">
         <div><label>Min score</label><input type="number" value="${s.randomize.scoreMin}" onchange="r=App.current.settings.randomize;r.scoreMin=+this.value;scheduleSave();"></div>
         <div><label>Max score</label><input type="number" value="${s.randomize.scoreMax}" onchange="r=App.current.settings.randomize;r.scoreMax=+this.value;scheduleSave();"></div>
+        <div><label>Periods / quarters shown</label><select onchange="App.current.settings.randomize.periods=+this.value;scheduleSave();">${[0,2,3,4,9].map(v=>`<option value="${v}" ${periodCount()===v?'selected':''}>${v||'Off'}</option>`).join('')}</select></div>
+        <div><label>Overtimes (0 = automatic)</label><input type="number" min="0" max="10" value="${s.randomize.otExact||0}" onchange="App.current.settings.randomize.otExact=clamp(Math.round(+this.value)||0,0,10);scheduleSave();"></div>
+        <label class="row" style="gap:4px;align-items:center;"><input type="checkbox" ${s.randomize.otRepeat!==false?'checked':''} onchange="App.current.settings.randomize.otRepeat=this.checked;scheduleSave();"> Allow extra overtimes until there is a winner</label>
         <div><label>Home win chance (%)</label><input type="number" min="0" max="100" value="${s.randomize.homeWinPct}" onchange="r=App.current.settings.randomize;r.homeWinPct=+this.value;scheduleSave();"></div>
         <div><label class="row" style="align-items:center;margin-top:18px;"><input type="checkbox" ${s.allowTiesRegular?'checked':''} onchange="s=App.current.settings;s.allowTiesRegular=this.checked;scheduleSave();"> Allow ties (same setting as "Allow ties in regular season" above)</label></div>
       </div>
@@ -1447,7 +1499,9 @@ function renderSettings(){
           <option value="league" ${s.playoffs.seedingBy==='league'?'selected':''}>True 1-through-N \u2014 best overall record gets the top seed, even over a division/conference leader</option>
           <option value="conference" ${s.playoffs.seedingBy==='conference'?'selected':''}>Conference leaders get top seeds \u2014 a conference/division leader always seeds above any wildcard</option>
           <option value="division" ${s.playoffs.seedingBy==='division'?'selected':''}>Division leaders get top seeds \u2014 a division leader always seeds above any wildcard</option>
+          ${Object.entries(SEED_EXTRA).map(([k,l])=>`<option value="${k}" ${s.playoffs.seedingBy===k?'selected':''}>${l}</option>`).join('')}
         </select>
+        <label>Ready-made playoff formats</label><select onchange="applyFormat(this.value)"><option value="">Choose a format\u2026</option>${Object.entries(FORMATS).map(([k,f])=>`<option value="${k}">${f[0]}</option>`).join('')}</select>
         <div class="muted" style="font-size:11px;">"True 1-through-N" ranks every qualified team purely by regular-season record, so a wildcard with a better record can outrank a division/conference leader. The other two guarantee anyone who won their group seeds above every wildcard team, then break ties by overall record.</div>
         <label>Bracket format</label>
         <select onchange="setBracketFormat(this.value)">
@@ -1571,6 +1625,38 @@ function subPlayoffConfigFields(mode, groupName){
       <label class="row" style="align-items:center;margin:0;"><input type="checkbox" ${cfg.thirdPlace?'checked':''} onchange="${path}.thirdPlace=this.checked;scheduleSave();"> 3rd place game</label>
     </div>` : `<div class="muted" style="font-size:11px;">${mode==='uniform'?'No conference/division playoffs will be seeded anywhere.':esc(groupName)+' goes straight from the regular season to the main playoffs with no tournament of its own.'}</div>`}`;
 }
+function setNoDivisions(on){
+  const t=App.current, s=t.settings;
+  if(on && s.relegation.enabled){ showToast('Promotion and relegation uses divisions as tiers, so turn it off first'); renderTab(); return; }
+  if(on){
+    s.savedDivisions={names:s.divisionNames.slice(), teams:Object.fromEntries(t.teams.map(x=>[x.id,x.division])), basis:s.playoffs.basis, perGroup:s.perGroupScheduling.enabled};
+    s.divisionNames=['League']; t.teams.forEach(x=>x.division='League');
+    if(s.playoffs.basis==='division') s.playoffs.basis='league';
+    s.perGroupScheduling.enabled=false;
+  } else if(s.savedDivisions){
+    const d=s.savedDivisions;
+    s.divisionNames=d.names; t.teams.forEach(x=>x.division=d.teams[x.id]||d.names[0]);
+    s.playoffs.basis=d.basis; s.perGroupScheduling.enabled=d.perGroup; delete s.savedDivisions;
+  }
+  s.noDivisions=on; App.standingsScope='league'; scheduleSave(); renderTab();
+}
+function bulkDivisionGames(){
+  const t=App.current, s=t.settings;
+  if(s.noDivisions){ showToast('This league has no divisions'); return; }
+  const same=(a,b)=>String(a).trim().toLowerCase()===b.trim().toLowerCase(), bad=[]; let done=0;
+  document.getElementById('bulkDivGames').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(line=>{
+    let p=dashParts(line,2);
+    if(!p||!/^\d+$/.test(p[1])) p=dashParts(line,1);
+    if(!p||!p.slice(1).every(v=>/^\d+$/.test(v))){ bad.push(line); return; }
+    let divs=s.divisionNames.filter(d=>same(d,p[0]));
+    if(!divs.length && s.useConferences) divs=s.divisionNames.filter(d=>t.teams.some(x=>x.division===d&&same(x.conference,p[0])));
+    if(!divs.length){ bad.push(line); return; }
+    divs.forEach(d=>{ const c=getPerGroupConfig(d); c.divisionGamesPerTeam=+p[1]; if(p[2]!==undefined) c.conferenceGamesPerTeam=+p[2]; }); done++;
+  });
+  if(done){ s.perGroupScheduling.enabled=true; scheduleSave(); renderTab(); }
+  const box=document.getElementById('bulkDivGames'); if(box) box.value=bad.join('\n');
+  showToast(bad.length?`Saved ${done}. ${bad.length} line(s) not recognized are left in the box.`:`Saved ${done} line(s). Regenerate the schedule to use them.`);
+}
 function getPerGroupConfig(divName){
   const s=App.current.settings;
   if(!s.perGroupScheduling.configs[divName]){
@@ -1619,9 +1705,62 @@ const TIEBREAKER_LABELS = {
   strengthOfSchedule:'Strength of schedule (opponents\' win %)',strengthOfVictory:'Strength of victory (win % of teams beaten)',
   awayPointsFor:'Away points / goals scored',awayDiff:'Away differential',awayWins:'Away wins',homeWins:'Home wins',biggestWin:'Biggest win (margin)',cleanSheets:'Clean sheets (opponent scored 0)',recentForm:'Recent form (last 5 games)',
   skill:'Team rating / seed (higher first)',lots:'Drawing of lots (random, saved once drawn)',alphabetical:'Alphabetical by team name',
-  extraGame:'Tiebreaker game(s) \u2014 use \u2694\ufe0f Break ties in Standings',manualPick:'Manual pick \u2014 you choose who moves on (Break ties in Standings)'
+  ppg:'Points per game',gfpg:'Goals scored per game',gapg:'Goals against per game (fewer is better)',ptsFromWins:'Points earned from wins',ptsFromTies:'Points earned from ties',ptsFromLosses:'Points earned from losses',soWins:'Shootout wins',regLosses:'Fewest regulation losses',extraGame:'Tiebreaker game(s) \u2014 use \u2694\ufe0f Break ties in Standings',manualPick:'Manual pick \u2014 you choose who moves on (Break ties in Standings)'
 };
+function customList(){ const s=App.current.settings; return s.customTiebreakers||(s.customTiebreakers=[]); }
+function customValue(key,teamId){ const c=customList().find(x=>x.id===key); return c&&c.values[teamId]!=null?c.values[teamId]:0; }
+function customDiff(key,id1,id2){
+  const c=customList().find(x=>x.id===key); if(!c) return 0;
+  const d=customValue(key,id2)-customValue(key,id1); return c.higher?d:-d;
+}
+function syncCustomLabels(){
+  Object.keys(TIEBREAKER_LABELS).filter(k=>k.startsWith('cust_')).forEach(k=>delete TIEBREAKER_LABELS[k]);
+  customList().forEach(c=>{ TIEBREAKER_LABELS[c.id]=esc(c.name)+(c.higher?' (higher is better)':' (lower is better)'); TIEBREAKER_COLUMN_MAP[c.id]=c.id; });
+}
+function addCustomTiebreaker(){
+  const el=document.getElementById('custName'), name=el.value.trim(); if(!name) return;
+  const id=uid('cust');
+  customList().push({id,name,higher:document.getElementById('custHigh').value==='1',values:{}});
+  App.current.settings.tiebreakers.push(id); scheduleSave(); renderTab();
+}
+function removeCustomTiebreaker(id){
+  const s=App.current.settings;
+  s.customTiebreakers=customList().filter(c=>c.id!==id);
+  s.tiebreakers=s.tiebreakers.filter(k=>k!==id); scheduleSave(); renderTab();
+}
+function setCustomValue(id,teamId,v){ const c=customList().find(x=>x.id===id); if(c){ c.values[teamId]=Number(v)||0; scheduleSave(); } }
+function renderCustomTiebreakers(){
+  return `<h4>Custom tiebreakers</h4>`+customList().map(c=>`<details style="margin-bottom:6px;"><summary>${esc(c.name)} (${c.higher?'higher':'lower'} is better)</summary>${App.current.teams.map(tm=>`<label class="row" style="gap:6px;margin-top:4px;"><span style="flex:1;">${esc(tm.name)}</span><input type="number" step="any" style="width:90px;" value="${c.values[tm.id]??0}" onchange="setCustomValue('${c.id}','${tm.id}',this.value)"></label>`).join('')}<button class="btn small danger" onclick="removeCustomTiebreaker('${c.id}')">Delete this category</button></details>`).join('')
+    +`<div class="row" style="gap:6px;"><input id="custName" placeholder="Name, e.g. Fair play"><select id="custHigh"><option value="1">Higher is better</option><option value="0">Lower is better</option></select><button class="btn small" onclick="addCustomTiebreaker()">+ Create</button></div>`;
+}
+async function duplicateTournamentUI(id){
+  const src=await Store.loadTournament(id); if(!src) return;
+  const copy=JSON.parse(JSON.stringify(src));
+  copy.id=uid('t'); copy.name=(src.name||'League')+' (copy)';
+  await Store.saveTournament(copy);
+  App.tournamentList=await Store.listTournaments(); render();
+}
+const TIE_KINDS=[['div','Two teams, same division'],['conf','Two teams, same conference, different divisions'],['inter','Two teams, different conferences'],['multi','Three or more teams'],['spot','Tied for the last playoff spot (overrides the above)'],['title','Tied for first place (overrides the above)']];
+function editTieRule(kind, key, remove){
+  const s=App.current.settings; s.tieRules=s.tieRules||{};
+  const list=s.tieRules[kind]||[];
+  s.tieRules[kind]=remove?list.filter(k=>k!==key):key&&!list.includes(key)?list.concat(key):list;
+  scheduleSave(); renderTab();
+}
+function renderTieRules(){
+  const s=App.current.settings;
+  return `<h4>Different rules by situation</h4><div class="muted" style="font-size:11.5px;">Used after "${TIEBREAKER_LABELS[s.tiebreakers[0]]||'the first criterion'}". Leave a list empty to use the main order.</div>`
+    +TIE_KINDS.map(([kind,label])=>{ const list=(s.tieRules||{})[kind]||[];
+      return `<details style="margin-top:6px;"><summary>${label}${list.length?' ('+list.length+')':''}</summary>${list.map((k,i)=>`<div class="row" style="gap:6px;margin-top:4px;"><span style="flex:1;">${i+1}. ${TIEBREAKER_LABELS[k]||k}</span><button class="btn small" onclick="editTieRule('${kind}','${k}',true)">\u2715</button></div>`).join('')}
+      <select onchange="editTieRule('${kind}',this.value)"><option value="">+ Add criterion</option>${Object.keys(TIEBREAKER_LABELS).filter(k=>k!==s.tiebreakers[0]&&!list.includes(k)&&!TIE_SKIP.has(k)).map(k=>`<option value="${k}">${TIEBREAKER_LABELS[k]}</option>`).join('')}</select></details>`; }).join('');
+}
+function equalOvertimePoints(){
+  const c=App.current.settings.scoring;
+  c.otWin=c.pkWin=c.win; c.otLoss=c.pkLoss=c.loss;
+  scheduleSave(); renderTab(); showToast(`All wins are worth ${c.win}, all losses ${c.loss}`);
+}
 function renderTiebreakers(){
+  syncCustomLabels();
   const s = App.current.settings;
   const available = Object.keys(TIEBREAKER_LABELS).filter(k=>!s.tiebreakers.includes(k));
   return s.tiebreakers.map((tb,i)=>`
@@ -1848,14 +1987,23 @@ Wolves"></textarea>
         <button class="btn primary" onclick="addBulkTeams()">Bulk add</button>
       </div>
       <button class="btn warn" style="margin-top:8px;" onclick="randomizeDivisions()">\ud83c\udfb2 Randomize division assignments</button>
-      ${branding?`
+      <hr style="border-color:var(--line);margin:12px 0;">
+      <h4>Bulk set offense / defense</h4>
+      <label>One per line: "Team Name - offense - defense" (1-1000)</label>
+      <textarea id="bulkRatings" rows="4" placeholder="Hawks - 700 - 450
+Eagles - 520 - 610"></textarea>
+      <button class="btn primary" style="margin-top:6px;" onclick="bulkAddRatings()">Bulk set ratings</button>
+      <hr style="border-color:var(--line);margin:12px 0;">
+      <h4>Bulk set abbreviations</h4>
+      <label>One per line: "Team Name - ABC" (2 to 4 characters)</label>
+      <textarea id="bulkAbbr" rows="4" placeholder="Hawks - HWK
+Eagles - EGL"></textarea>
+      <button class="btn primary" style="margin-top:6px;" onclick="bulkAddAbbr()">Bulk set abbreviations</button>
       <hr style="border-color:var(--line);margin:12px 0;">
       <h4>Bulk set colors</h4>
-      <label>One per line: "Team Name - #hexcolor" (e.g. "Hawks - #4f8cff")</label>
-      <textarea id="bulkColors" rows="4" placeholder="Hawks - #4f8cff
-Eagles - #22c58b"></textarea>
+      <label>One per line: "Team Name - #code - #code". Use color codes such as #002244. The first is the main color.</label>
+      <textarea id="bulkColors" rows="4" placeholder="Hawks - #4f8cff - #ffffff\nEagles - #002244 - #ffb612"></textarea>
       <button class="btn primary" style="margin-top:6px;" onclick="bulkAddColors()">Bulk set colors</button>
-      `:''}
       <hr style="border-color:var(--line);margin:12px 0;">
       <h4>Bulk set skill levels</h4>
       <div class="muted" style="font-size:11.5px;">1-1000, relative to each other. Higher skill = more likely to win randomized games against lower-skill opponents (see "Use skill levels in randomization" in Settings).</div>
@@ -1906,6 +2054,27 @@ function teamById(id){
   }
   return App._teamsByIdCache.map[id];
 }
+function enableTeamColors(){
+  const s=App.current.settings; s.teamBranding=Object.assign(s.teamBranding||{}, {enabled:true});
+}
+// color pickers only accept #rrggbb, so convert names and short codes
+function toHexColor(c){
+  const x=document.createElement('canvas').getContext('2d'); x.fillStyle='#4f8cff'; x.fillStyle=c; return x.fillStyle;
+}
+function teamColorList(tm){ return tm.color ? [tm.color].concat(tm.extraColors||[]) : []; }
+function saveTeamColors(id, list){
+  const tm=teamById(id); if(!tm) return;
+  tm.color=list[0]||''; tm.extraColors=list.slice(1);
+  if(list.length) enableTeamColors();
+  scheduleSave(); renderTab(); openTeamModal(id);
+}
+function editTeamColor(id, i, value){
+  const list=teamColorList(teamById(id)); if(value===null) list.splice(i,1); else list[i]=value; saveTeamColors(id, list);
+}
+function teamColorsHtml(tm){
+  const list=teamColorList(tm);
+  return `<div class="row" style="gap:8px;margin-top:10px;align-items:center;"><label style="margin:0;">Team colors</label>${list.map((c,i)=>`<span style="display:inline-flex;align-items:center;gap:2px;"><input type="color" value="${toHexColor(c)}" title="${i?'Extra color':'Main color'}" style="width:36px;height:30px;padding:0;border:none;background:none;" onchange="editTeamColor('${tm.id}',${i},this.value)"><button class="btn small" title="Remove this color" onclick="editTeamColor('${tm.id}',${i},null)">\u2715</button></span>`).join('')}<button class="btn small" onclick="editTeamColor('${tm.id}',${list.length},'#4f8cff')">+ Add color</button></div>`;
+}
 function setTeamColor(teamId, color){
   const tm=App.current.teams.find(x=>x.id===teamId);
   if(tm){ tm.color=color; scheduleSave(); renderTab(); }
@@ -1924,7 +2093,9 @@ function teamBadgeHtml(teamId){
   const tm=teamById(teamId);
   if(!tm) return '';
   let html='';
-  if(tm.color) html += `<span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${esc(tm.color)};margin-right:4px;vertical-align:middle;"></span>`;
+  if(tm.color){ const all=[tm.color].concat(tm.extraColors||[]), w=100/all.length;
+    const fill=all.length>1?`linear-gradient(90deg,${all.map((c,i)=>`${c} ${i*w}% ${(i+1)*w}%`).join(',')})`:all[0];
+    html += `<span style="display:inline-block;width:${Math.min(26,6+all.length*4)}px;height:10px;border-radius:3px;background:${esc(fill)};margin-right:4px;vertical-align:middle;"></span>`; }
   if(tm.logo){
     if(/^https?:\/\//.test(tm.logo)) html += `<img src="${esc(tm.logo)}" style="width:16px;height:16px;object-fit:contain;vertical-align:middle;margin-right:4px;border-radius:3px;">`;
     else html += `<span style="margin-right:4px;">${esc(tm.logo)}</span>`;
@@ -1984,18 +2155,24 @@ function bulkAddColors(){
   const lines=document.getElementById('bulkColors').value.split('\n').map(x=>x.trim()).filter(Boolean);
   const t=App.current;
   let matched=0, unmatched=[];
+  const skipped=[];
+  const isColor=v=>/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v);
+  const fix=v=>/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)?'#'+v:v;
   lines.forEach(line=>{
-    const parts=line.split(DASH_RE);
-    if(parts.length<2) return;
-    const name=parts[0].trim(), color=parts[parts.length-1].trim();
+    const parts=line.split(DASH_RE).map(x=>x.trim());
+    let n=parts.length; while(n>1&&isColor(parts[n-1])) n--;
+    if(n===parts.length){ skipped.push(line); return; }
+    const name=parts.slice(0,n).join(' - ');
     const tm=t.teams.find(x=>x.name.toLowerCase()===name.toLowerCase());
     if(!tm){ unmatched.push(name); return; }
-    tm.color = /^#/.test(color) ? color : ('#'+color);
+    const colors=parts.slice(n).map(fix);
+    tm.color=colors[0]; tm.extraColors=colors.slice(1);
     matched++;
   });
   document.getElementById('bulkColors').value='';
-  if(matched){ scheduleSave(); renderTab(); }
-  showToast(matched? `Set colors for ${matched} team${matched===1?'':'s'}${unmatched.length?` (${unmatched.length} not found)`:''}` : 'No matching teams found \u2014 check the names');
+  if(matched){ enableTeamColors(); scheduleSave(); renderTab(); }
+  if(skipped.length) document.getElementById('bulkColors').value=skipped.join('\n');
+  showToast(skipped.length? `${skipped.length} line(s) need color codes and are left in the box` : matched? `Set colors for ${matched} team${matched===1?'':'s'}${unmatched.length?` (${unmatched.length} not found)`:''}` : 'No matching teams found \u2014 check the names');
 }
 function bulkAddSkillLevels(){
   const DASH_RE = /\s+[-\u2013\u2014]\s+/;
@@ -2050,6 +2227,7 @@ function randomizeDivisions(){
 }
 
 function openTeamModal(teamId){
+  setTimeout(()=>{ const b=document.getElementById('clinchBox'); if(b&&b.dataset.team===teamId) runClinch(teamId); }, 60);
   const t=App.current, tm=t.teams.find(x=>x.id===teamId);
   if(!tm) return;
   const s=t.settings;
@@ -2063,7 +2241,6 @@ function openTeamModal(teamId){
       <div class="row"><span class="pill">${esc(tm.division||'')}</span>${tm.conference?`<span class="pill">${esc(tm.conference)}</span>`:''}${rivalries().filter(r=>r.a===tm.id||r.b===tm.id).map(r=>`<span class="pill rival-pill">🔥 ${esc(r.name||'Rivalry')}: ${esc(teamName(r.a===tm.id?r.b:r.a))}</span>`).join('')}</div>
       ${branding?`
       <div class="row" style="align-items:center;margin-top:8px;">
-        <label style="margin:0;">Color:</label><input type="color" value="${tm.color||'#4f8cff'}" onchange="setTeamColor('${tm.id}',this.value)">
         <label style="margin:0;">Logo (emoji or image URL):</label><input value="${esc(tm.logo||'')}" style="flex:1;min-width:140px;" onchange="setTeamLogo('${tm.id}',this.value)">
       </div>
       <div class="row" style="align-items:center;margin-top:6px;">
@@ -2071,6 +2248,7 @@ function openTeamModal(teamId){
       </div>`:''}
       <div class="row" style="align-items:center;margin-top:8px;">
         <label style="margin:0;">Skill level (1-1000):</label><input type="number" min="1" max="1000" value="${tm.skillLevel||500}" style="width:90px;" onchange="setTeamSkill('${tm.id}',this.value)">
+        ${['offense','defense'].map(k=>`<label style="margin:0;text-transform:capitalize;">${k}</label><input type="range" min="1" max="1000" value="${tm[k]??500}" oninput="this.nextElementSibling.textContent=this.value;" onchange="setTeamRating('${tm.id}','${k}',this.value)"><span>${tm[k]??500}</span>`).join('')}
       </div>
       <div class="row" style="margin:10px 0;">
         <div class="card" style="flex:1;text-align:center;"><div class="muted">Record</div><strong>${formatRecord(rec)}</strong></div>
@@ -2079,6 +2257,9 @@ function openTeamModal(teamId){
         <div class="card" style="flex:1;text-align:center;"><div class="muted">Standing pts</div><strong>${rec.points}</strong></div>
       </div>
       <div id="tmOutlook">${s.playoffsOnly?'':teamOutlookPlaceholder(tm.id)}</div>
+      ${teamColorsHtml(tm)}
+      ${teamManageHtml(tm.id, tm.name)}
+      ${clinchSectionHtml(tm.id)}
       ${legacyCareerSnippetHtml(tm.id)}
       <h4 style="margin-top:12px;">Played (${played.length})</h4>
       <div class="col">${played.length?played.map(g=>gameRowSummary(g,tm.id)).join(''):'<div class="muted">No games played yet.</div>'}</div>
@@ -2088,6 +2269,153 @@ function openTeamModal(teamId){
     <div class="modal-foot"><button class="btn danger" onclick="deleteTeam('${tm.id}')">Delete team</button><button class="btn" onclick="closeModal()">Close</button></div>
   `,'wide');
   if(!s.playoffsOnly) startTeamOutlook(tm.id);
+}
+function clinchSectionHtml(teamId){
+  const t=App.current;
+  if(!t.settings.playoffs.enabled) return '';
+  const reg=t.games.filter(isRegularSeasonGame);
+  const rows=standingsRows(t.teams, reg, false); addExtraStats(rows);
+  const r=rows.find(x=>x.team.id===teamId);
+  const sov=r?`<div class="row" style="margin-top:8px;"><span class="pill">Strength of victory ${r.sov.toFixed(3)}</span><span class="pill">Strength of loss ${r.sol.toFixed(3)}</span></div>`:'';
+  const left=reg.filter(g=>g.homeScore==null);
+  if(!left.length) return sov;
+  const weeks=new Set(left.map(g=>g.week)).size;
+  return sov+`<h4 style="margin-top:12px;">Playoff scenarios</h4>`+(weeks>3
+    ?`<div class="muted">Shown in the last 3 weeks of the regular season (${weeks} weeks left).</div>`
+    :`<div id="clinchBox" data-team="${teamId}" class="muted">Working it out\u2026</div>`);
+}
+function clinchContext(teamId){
+  const t=App.current, s=t.settings;
+  const left=t.games.filter(g=>isRegularSeasonGame(g)&&g.homeScore==null).sort((a,b)=>a.week-b.week);
+  const outs=['H','A'];
+  if(s.playoffs.otEnabledRegular && s.scoring.otLoss!==s.scoring.loss) outs.push('HO','AO');
+  if(s.allowTiesRegular) outs.push('T');
+  const lo=s.randomize.scoreMin, range=Math.max(1,s.randomize.scoreMax-lo), M=clamp(Math.round(s.randomize.scoreMax*0.2),3,8), rnd=n=>Math.floor(Math.random()*n);
+  const own=left.findIndex(g=>g.home===teamId||g.away===teamId);
+  // state: 'in' even if every unsettled tie goes against the team, 'out' even if all go its way, else 'tie'
+  const play=res=>{
+    const games=simClone(t.games), byId={}; games.forEach(g=>byId[g.id]=g);
+    let margin=0;
+    left.forEach((orig,n)=>{
+      const g=byId[orig.id], o=res[n], ot=o.length===2;
+      // mostly ordinary margins, sometimes blowouts, so score-based tiebreakers get exercised
+      const m=o==='T'?0:ot?1:1+rnd(Math.random()<0.1?range:Math.min(M,range)), base=lo+rnd(Math.max(1,range-m+1));
+      g.homeScore=base+(o[0]==='H'?m:0); g.awayScore=base+(o[0]==='A'?m:0);
+      g.ot=ot; g.pk=false; g.otPointsHome=ot&&o[0]==='H'?1:0; g.otPointsAway=ot&&o[0]==='A'?1:0;
+      if(n===own) margin=m;
+    });
+    const reg=games.filter(isRegularSeasonGame);
+    const made=dir=>{ App._favor={id:teamId,dir}; try{ return computeMadeSet(standingsRows(t.teams,reg,false),reg).has(teamId); } finally { App._favor=null; } };
+    const state=made(-1)?'in':made(1)?'tie':'out';
+    return {res,margin,state,made:state==='in'};
+  };
+  // fixed: {gameIndex: 'H'|'A'|'T'}; everything else is random
+  const draw=fixed=>left.map((g,n)=>{ const f=fixed[n]; const pool=f?outs.filter(o=>o[0]===f[0]&&(!fixed.exact||fixed.exact[n]!==true||o===f)):outs; return pool[rnd(pool.length)]; });
+  return {left,outs,own,M,play,draw};
+}
+function runClinch(teamId){
+  const box=document.getElementById('clinchBox'); if(!box) return;
+  const C=clinchContext(teamId), total=Math.pow(C.outs.length,C.left.length), all=total<=1000, goal=all?total*4:3000;
+  const samples=[], began=Date.now(); let i=0;
+  const step=()=>{
+    if(!document.body.contains(box)) return;
+    for(let c=0;c<40&&i<goal;c++,i++){
+      let code=i%Math.min(total,1e9);
+      const res=all ? C.left.map(()=>{ const o=C.outs[code%C.outs.length]; code=Math.floor(code/C.outs.length); return o; }) : C.draw({});
+      samples.push(C.play(res));
+    }
+    if(i<goal && Date.now()-began<7000){ box.textContent=`Working it out\u2026 ${Math.round(100*i/goal)}%`; setTimeout(step,0); return; }
+    box.classList.remove('muted');
+    box.innerHTML=clinchReport(teamId, C, samples, all&&i>=goal);
+  };
+  setTimeout(step,0);
+}
+function clinchReport(teamId, C, samples, complete){
+  const {left,own,M,play,draw}=C, nm=id=>esc(teamName(id)), line=x=>`<div style="margin-top:5px;">${x}</div>`;
+  const foot=line(`<span class="muted" style="font-size:11px;">${complete?'Every win, loss and tie combination was checked, with sample scores.':`Based on ${samples.length} simulated finishes, so \u201cclinches\u201d means no miss was found, not a proof.`}</span>`);
+  const tag=(text,color)=>`<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:${color};color:#fff;font-weight:700;font-size:11px;white-space:nowrap;">${text}</span>`;
+  const card=(title,badge,body)=>`<div style="border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;"><div style="display:flex;gap:8px;justify-content:space-between;align-items:center;"><strong>${title}</strong>${badge}</div>${body}</div>`;
+  const bullets=(title,items)=>`<div style="margin-top:8px;"><div class="muted" style="font-size:11.5px;">${title}</div><ul style="margin:4px 0 0;padding-left:18px;">${items.map(x=>`<li style="margin-bottom:3px;">${x}</li>`).join('')}</ul></div>`;
+  const green='#1f8f4e', red='#c0392b', amber='#a86a00';
+  // point differential picture around the last playoff place
+  const diffTable=()=>{
+    const t=App.current; if(!t.settings.tiebreakers.includes('pointDiff')) return '';
+    const reg=t.games.filter(isRegularSeasonGame), rows=standingsRows(t.teams,reg,false), cut=computeMadeSet(rows,reg).size;
+    const show=rows.map((r,i)=>({r,i})).filter(o=>o.r.team.id===teamId||(o.i>=cut-2&&o.i<=cut+1));
+    return `<div style="margin-top:10px;"><div class="muted" style="font-size:11.5px;">Point differential near the cutoff (used if teams finish level)</div><table><thead><tr><th>Team</th><th>Pts</th><th>Left</th><th>Diff</th></tr></thead><tbody>${show.map(({r,i})=>`<tr style="${r.team.id===teamId?'font-weight:700;':''}"><td>${i+1}. ${esc(r.team.name)}</td><td>${r.points}</td><td>${left.filter(g=>g.home===r.team.id||g.away===r.team.id).length}</td><td>${r.diff>0?'+':''}${r.diff}</td></tr>`).join('')}</tbody></table></div>`;
+  };
+  const allIn=a=>a.every(x=>x.state==='in'), noneIn=a=>a.every(x=>x.state==='out');
+  if(allIn(samples)) return card('Playoff status',tag('CLINCHED',green),'<div>In the playoffs however the rest goes.</div>')+foot;
+  if(noneIn(samples)) return card('Playoff status',tag('ELIMINATED',red),'')+foot;
+  const winText=(n,side)=>{ const g=left[n]; return side==='T'?`${nm(g.away)} and ${nm(g.home)} tie`:side==='H'?`${nm(g.home)} beats ${nm(g.away)}`:`${nm(g.away)} beats ${nm(g.home)}`; };
+  const facts=[]; left.forEach((g,n)=>{ if(n!==own) ['H','A','T'].forEach(side=>{ if(samples.some(x=>x.res[n][0]===side)) facts.push({n,side}); }); });
+  const began=Date.now();
+  const fresh=(fixed,count)=>Array.from({length:count},()=>play(draw(fixed)));
+  const sure=fixed=>{ for(let i=0;i<150;i++) if(play(draw(fixed)).state!=='in') return false; return true; };
+  // Grow a set of results until no miss turns up, then drop any that aren't needed
+  const combo=base=>{
+    const fixed=Object.assign({},base), added=[];
+    while(added.length<14 && Date.now()-began<9000){
+      const set=fresh(fixed,120);
+      if(allIn(set) && sure(fixed)){
+        for(let k=added.length-1;k>=0;k--){ const n=added[k], keep=fixed[n]; delete fixed[n]; if(sure(fixed)) added.splice(k,1); else fixed[n]=keep; }
+        return added.map(n=>winText(n,fixed[n]));
+      }
+      let best=null, rate=-1;
+      facts.forEach(f=>{ if(fixed[f.n]) return; const a=set.filter(x=>x.res[f.n][0]===f.side); if(a.length<10) return;
+        const r=a.filter(x=>x.state==='in').length/a.length; if(r>rate){ rate=r; best=f; } });
+      if(!best) break;
+      fixed[best.n]=best.side; added.push(best.n);
+    }
+    return null;
+  };
+  const paths=(set,base)=>{
+    const has=(x,f)=>x.res[f.n][0]===f.side, min=complete?1:12;
+    const made=set.filter(x=>x.state!=='out');
+    const needs=facts.filter(f=>made.length>=min&&made.every(x=>has(x,f)));
+    const looks=list=>{ const a=set.filter(x=>list.every(f=>has(x,f))); return a.length>=min&&allIn(a); };
+    const verified=list=>sure(Object.assign({},base,Object.fromEntries(list.map(f=>[f.n,f.side]))));
+    const found=[];
+    facts.forEach(f=>{ if(found.length<6&&looks([f])&&verified([f])) found.push([f]); });
+    if(!found.length) for(let a=0;a<facts.length&&found.length<4&&Date.now()-began<6000;a++) for(let b=a+1;b<facts.length&&found.length<4;b++)
+      if(facts[a].n!==facts[b].n&&looks([facts[a],facts[b]])&&verified([facts[a],facts[b]])) found.push([facts[a],facts[b]]);
+    let out=needs.length?bullets('Must happen',needs.map(f=>winText(f.n,f.side))):'';
+    if(found.length) return out+bullets('Then any ONE of these clinches',found.map(l=>l.map(f=>winText(f.n,f.side)).join(' <em>and</em> ')));
+    const c=combo(base);
+    if(c&&c.length) return out+bullets('Clinches if ALL of these happen',c);
+    return out+line('No guaranteed combination was found; tiebreakers or scores may still matter.');
+  };
+  let cases;
+  if(own<0) cases=[['With no games left',samples,{}]];
+  else {
+    const g=left[own], me=g.home===teamId?'H':'A', them=me==='H'?'A':'H', opp=nm(me==='H'?g.away:g.home);
+    const ot=C.outs.includes('HO'), reg=ot?' in regulation':'';
+    cases=[[`Beat ${opp}${reg}`,me],[`Beat ${opp} in overtime`,me+'O'],[`Tie ${opp}`,'T'],[`Lose to ${opp} in overtime`,them+'O'],[`Lose to ${opp}${reg}`,them]]
+      .filter(c=>C.outs.includes(c[1])).map(([label,code])=>[label,samples.filter(x=>x.res[own]===code),{[own]:code,exact:{[own]:true}}]);
+  }
+  let html=own>=0?line(`<strong>Next game: ${nm(left[own].away)} at ${nm(left[own].home)} (week ${left[own].week})</strong>`):'';
+  cases.forEach(([label,set,base],n)=>{
+    if(!set.length) return;
+    const fixed=Object.assign({},base);
+    if(allIn(set)){ html+=card(label,tag('CLINCHES',green),''); return; }
+    if(noneIn(set)){ html+=card(label,tag('ELIMINATED',red),''); return; }
+    const pctOf=(a,state)=>Math.round(100*a.filter(x=>x.state===state).length/(a.length||1));
+    const inPct=pctOf(set,'in'), tiePct=pctOf(set,'tie');
+    let body=tiePct?`<div style="margin-top:6px;">${tiePct}% of finishes come down to a tiebreaker game, pick or draw.</div>`:'';
+    if(n===0&&own>=0){
+      let clinchBy=0;
+      for(let m=2;m<=M;m++){ const a=set.filter(x=>x.margin>=m); if(a.length>=12&&allIn(a)){ clinchBy=m; break; } }
+      if(clinchBy) body+=`<div style="margin-top:6px;">${tag('WIN BY '+clinchBy+'+ CLINCHES',green)}</div>`;
+      const groups=[['Win by 1',x=>x.margin===1],['Win by 2\u20133',x=>x.margin===2||x.margin===3],['Win by 4+',x=>x.margin>=4]]
+        .map(([l,test])=>[l,set.filter(test)]).filter(g=>g[1].length>=12).map(([l,a])=>[l,pctOf(a,'in')]);
+      const values=groups.map(g=>g[1]);
+      if(values.length>1&&Math.max(...values)-Math.min(...values)>=8) body+=bullets('The margin matters (point differential)',groups.map(([l,v])=>`${l}: in ${v}% of the time`));
+    }
+    if(inPct) body+=paths(set,fixed);
+    html+=card(label,tag(inPct+'% IN',amber),body);
+  });
+  html+=diffTable();
+  return html+foot;
 }
 function legacyCareerSnippetHtml(teamId){
   const t=App.current;
@@ -2108,12 +2436,43 @@ function gameRowSummary(g,teamId){
   const t=App.current;
   const opp = t.teams.find(x=>x.id===(g.home===teamId?g.away:g.home));
   const home = g.home===teamId;
-  const score = g.homeScore!=null ? `${home?g.homeScore:g.awayScore} - ${home?g.awayScore:g.homeScore}${g.ot?' (OT)':''}${g.pk?' (PK)':''}` : 'Not played';
+  const score = g.homeScore!=null ? `${g.homeScore===g.awayScore?'T':(g.homeScore>g.awayScore)===!!home?'W':'L'} ${home?g.homeScore:g.awayScore} - ${home?g.awayScore:g.homeScore}${g.ot?' ('+otLabel(g)+')':''}${g.pk?' (PK)':''}` : 'Not played';
   return `<div class="row card" style="padding:6px 10px;cursor:pointer;" onclick="closeModal();openGameModal('${g.id}')">
     <span class="muted" style="width:44px;">${g.isPlayoff?'PO':(g.isTiebreakerGame?'TB':'Wk '+g.week)}</span>
     <span style="flex:1;">${home?'vs':'@'} ${esc(opp?opp.name:'TBD')}</span>
     ${g.isPlayoff?seriesScorePill(g):''}<span>${score}</span>
   </div>`;
+}
+function renameTeam(id, name){
+  const t=App.current, tm=teamById(id), career=t.legacy&&t.legacy.teamCareer[id];
+  const old=tm?tm.name:career&&career.name; name=String(name).trim();
+  if(!name||name===old) return;
+  if(t.teams.some(x=>x.id!==id&&x.name.toLowerCase()===name.toLowerCase())){ showToast('Another team already has that name'); return; }
+  if(tm) tm.name=name;
+  if(career) career.name=name;
+  const walk=o=>{ if(!o||typeof o!=='object') return; if(o.teamId===id){ if('name' in o) o.name=name; if('teamName' in o) o.teamName=name; } Object.values(o).forEach(walk); };
+  if(t.legacy) walk(t.legacy.seasons);
+  scheduleSave(); renderTab(); showToast('Team renamed');
+}
+function deleteTeamForever(id){
+  confirmAction('Permanently delete this team, its games and its Legacy history? This cannot be undone.', ()=>{
+    const t=App.current;
+    t.teams=t.teams.filter(x=>x.id!==id);
+    t.games=t.games.filter(g=>g.home!==id&&g.away!==id);
+    t.rivalries=(t.rivalries||[]).filter(r=>r.a!==id&&r.b!==id);
+    if(t.legacy){
+      delete t.legacy.teamCareer[id];
+      const walk=o=>{ if(!o||typeof o!=='object') return; Object.keys(o).forEach(k=>{ const v=o[k];
+        if(Array.isArray(v)) o[k]=v.filter(x=>!(x&&x.teamId===id));
+        else if(v&&v.teamId===id) o[k]={teamId:null,name:'Removed team',teamName:'Removed team'};
+        walk(o[k]); }); };
+      walk(t.legacy);
+    }
+    closeModal(); scheduleSave(); renderTab();
+  });
+}
+function teamManageHtml(id, name){
+  return `<div class="row" style="gap:6px;margin-top:10px;"><input value="${esc(name)}" aria-label="Team name" id="renameBox"><button class="btn small" onclick="renameTeam('${id}',document.getElementById('renameBox').value)">Rename</button><button class="btn small danger" onclick="deleteTeamForever('${id}')">Delete permanently</button></div>`;
 }
 function deleteTeam(id){
   confirmAction('Delete this team and its games? Their stats will still be kept in the Legacy tab.', ()=>{
@@ -2204,6 +2563,7 @@ function renderSchedule(){
     <div style="margin-top:6px;cursor:pointer;" onclick="openGameModal('${gow.id}')">
       ${teamBadgeHtml(gow.away)}${esc(teamName(gow.away))} @ ${teamBadgeHtml(gow.home)}${esc(teamName(gow.home))}
     </div>
+    <div class="row" style="margin-top:8px;"><button class="btn" onclick="openGameModal('${gow.id}')">View Game of the Week</button><button class="btn" onclick="openWeekRankings(${gow.week})">Rank all games this week</button></div>
   </div>` : '';
   const fmt = App.scheduleFormat || 'week';
   const limited = limitScheduleGames(games, fmt);
@@ -2215,9 +2575,12 @@ function renderSchedule(){
         <button class="btn primary" onclick="App.current.settings.perGroupScheduling.enabled?generatePerGroupSchedule():(App.current.settings.seriesScheduling.enabled?generateSeriesSchedule():autoGenerateSchedule())">\u26a1 Generate full schedule (one click)</button>
         <button class="btn" onclick="openAddGameModal()">+ Add game manually</button>
         <button class="btn" onclick="openBulkScheduleModal()">\ud83d\udccb Bulk add schedule</button>
+        <button class="btn" onclick="openBulkScores()">\ud83d\udcdd Bulk add scores</button>
         <button class="btn danger" onclick="clearSchedule()">Clear all regular-season games</button>
       </div>
       <div class="row" style="margin-top:8px;">
+        <button class="btn" onclick="balanceScheduleNow()">\u2696\ufe0f Balance home/away</button>
+        <button class="btn" onclick="randomizeMatchups()">🎯 Randomize all matchups</button>
         <button class="btn" onclick="shuffleWeeks()" title="Put the weeks in a random order (each week's games stay together)">🔀 Shuffle weeks</button>
         <button class="btn" onclick="randomizeGameOrder()" title="Re-deal the unplayed games across weeks at random, no team twice in a week">🎲 Randomize game order</button>
         ${App._undoSchedule?'<button class="btn warn" onclick="undoScheduleShuffle()">↩ Undo last shuffle</button>':''}
@@ -2252,6 +2615,9 @@ function renderSchedule(){
   </div>`;
 }
 function renderScheduleBody(fmt, games){
+  return byeSummaryHtml()+renderScheduleGames(fmt, games);
+}
+function renderScheduleGames(fmt, games){
   if(fmt==='date') return renderScheduleByDate(games);
   if(fmt==='list') return renderScheduleList(games);
   if(fmt==='division') return renderScheduleByGroup(games, 'division');
@@ -2314,7 +2680,7 @@ function renderHeadToHeadPicker(poolFilterFn){
       ${sel.a||sel.b?`<button class="btn small" onclick="App.h2hFilter={a:'',b:''};renderTab();">Clear</button>`:''}
     </div>
     ${!sel.a||!sel.b ? '<div class="muted" style="margin-top:8px;">Pick two teams to see every meeting between them.</div>' :
-      (games.length? `<div class="col" style="margin-top:8px;">${games.sort((x,y)=>(x.week||0)-(y.week||0)).map(g=>gameRow(g)).join('')}</div>` : '<div class="muted" style="margin-top:8px;">No meetings between these two yet.</div>')}
+      seriesRecordHtml(sel.a, sel.b, games)+(games.length? `<div class="col" style="margin-top:8px;">${games.sort((x,y)=>(x.week||0)-(y.week||0)).map(g=>gameRow(g)).join('')}</div>` : '<div class="muted" style="margin-top:8px;">No meetings between these two yet.</div>')}
   </div>`;
 }
 function renderScheduleByDate(games){
@@ -2330,20 +2696,47 @@ function renderScheduleByDate(games){
   }
   return html;
 }
+function rankWeekGames(week){
+  const t=App.current, reg=t.games.filter(isRegularSeasonGame);
+  const rows=standingsRows(t.teams, reg, false), made=computeMadeSet(rows, reg);
+  const n=rows.length, cut=made.size, pos={}; rows.forEach((r,i)=>pos[r.team.id]=i);
+  const left={}; reg.forEach(g=>{ if(g.homeScore==null){ left[g.home]=(left[g.home]||0)+1; left[g.away]=(left[g.away]||0)+1; } });
+  const total=Math.max(1,...reg.map(g=>g.week));
+  return t.games.filter(g=>!g.isPlayoff && !g.isTiebreakerGame && g.week===week).map(g=>{
+    const h=teamById(g.home), a=teamById(g.away); if(!h||!a) return null;
+    const hr=computeRecord(g.home,reg), ar=computeRecord(g.away,reg);
+    // Strength = points earned (steadied early on), standings place and skill
+    const sc=t.settings.scoring, sk=x=>(x.skillLevel!=null?x.skillLevel:500)/1000;
+    const str=(x,r)=>{ const share=(Math.max(0,r.points)/Math.max(1,sc.win)+3)/(r.gp+6);
+      const place=r.gp&&n>1 ? 1-pos[x.id]/(n-1) : sk(x);
+      return 0.45*Math.min(1,share)+0.3*place+0.25*sk(x); };
+    const hs=str(h,hr), as=str(a,ar);
+    const quality=0.6*(hs+as)/2+0.4*Math.min(hs,as);
+    const close=1-Math.min(1,Math.abs(hs-as)*2);
+    const late=Math.min(1,week/total);
+    const bubble=id=>cut>0&&cut<n ? Math.max(0,1-Math.abs(pos[id]-(cut-0.5))/(n/2)) : 0;
+    const stakes=(bubble(g.home)+bubble(g.away))/2*late;
+    const sameDiv=h.division && h.division===a.division;
+    const met=reg.filter(x=>x!==g && x.homeScore!=null && ((x.home===g.home&&x.away===g.away)||(x.home===g.away&&x.away===g.home)));
+    const tight=met.length ? met.filter(x=>x.ot||x.pk||Math.abs(x.homeScore-x.awayScore)<=Math.max(1,0.1*(x.homeScore+x.awayScore)/2)).length/met.length : 0;
+    const rivalry=(sameDiv?0.7:0)+0.3*tight;
+    const score=Math.min(100,Math.round(100*(0.7*quality+0.12*close*quality+0.13*stakes*quality+0.05*rivalry)/0.95));
+    const why=[`${formatRecord(ar)} at ${formatRecord(hr)}`, `skill ${a.skillLevel??500} v ${h.skillLevel??500}`, `#${pos[g.away]+1} v #${pos[g.home]+1}`];
+    if(close>0.8) why.push('evenly matched');
+    if(stakes>0.3) why.push('playoff race');
+    if(sameDiv) why.push('division rivals');
+    if(tight>0) why.push('close earlier meeting');
+    return {g,score,why:why.join(' \u00b7 ')};
+  }).filter(Boolean).sort((x,y)=>y.score-x.score);
+}
+function openWeekRankings(week){
+  openModal(`<div class="modal-head"><strong>Week ${week}: all games ranked</strong><button class="btn small" style="margin-left:auto;" onclick="closeModal()">\u2715 Close</button></div><div class="modal-body">`+rankWeekGames(week).map((x,i)=>`<div style="padding:8px 0;border-bottom:1px solid rgba(128,128,128,.3);cursor:pointer;" onclick="openGameModal('${x.g.id}')"><strong>${i+1}.</strong> ${teamBadgeHtml(x.g.away)}${esc(teamName(x.g.away))} @ ${teamBadgeHtml(x.g.home)}${esc(teamName(x.g.home))} <strong style="float:right;">${x.score}</strong><div class="muted" style="font-size:11px;">${esc(x.why)}</div></div>`).join('')+`</div><div class="modal-foot"><button class="btn" onclick="closeModal()">Close</button></div>`);
+}
 function getGameOfTheWeek(){
-  const t=App.current;
-  const regGames = t.games.filter(g=>!g.isPlayoff);
-  const upcoming = regGames.filter(g=>g.homeScore==null);
-  if(!upcoming.length) return null;
-  const nextWeek = Math.min(...upcoming.map(g=>g.week));
-  const candidates = upcoming.filter(g=>g.week===nextWeek);
-  let best=null, bestScore=-1;
-  candidates.forEach(g=>{
-    const hRec = computeRecord(g.home, regGames), aRec = computeRecord(g.away, regGames);
-    const score = hRec.pct + aRec.pct;
-    if(score>bestScore){ bestScore=score; best=g; }
-  });
-  return best;
+  const up=App.current.games.filter(g=>!g.isPlayoff && !g.isTiebreakerGame && g.homeScore==null);
+  if(!up.length) return null;
+  const best=rankWeekGames(Math.min(...up.map(g=>g.week))).find(x=>x.g.homeScore==null);
+  return best?best.g:null;
 }
 function teamName(id){ const tm=teamById(id); return tm?tm.name:'TBD'; }
 function getTeamRecordsMap(){
@@ -2421,6 +2814,64 @@ function clearSchedule(){
 
 
 /* ---- per-division schedule generation (each division can have its own volume + series settings) ---- */
+function solveMatchups(teams, cfgOf, useConf, done, fairOn){
+  const cat=(a,b)=>useConf&&a.conference!==b.conference ? 2 : a.division===b.division ? 0 : useConf ? 1 : 2;
+  const want={}, has={};
+  for(const t of teams){
+    let c=cfgOf(t); const total=c.total||0;
+    if(typeof App!=='undefined'&&App.current.settings.noDivisions) c={total, div:Math.min(total,(c.div||0)+(useConf?(c.conf||0):0)), conf:0};
+    let d=c.div||0, f=useConf?(c.conf||0):0, o=total-d-f;
+    if(o<0) return {error:`${t.name}: division + conference games (${d+f}) are more than the ${total} total`};
+    const h=has[t.id]=[0,1,2].map(k=>teams.some(x=>x!==t&&cat(t,x)===k));
+    if(o&&!h[2]){ if(h[1]) f+=o; else d+=o; o=0; }
+    if(f&&!h[1]){ if(h[0]) d+=f; else o+=f; f=0; }
+    if(d&&!h[0]) return {error:`${t.name} has no division opponent for its ${d} division games`};
+    const x=done[t.id]||[0,0];
+    want[t.id]=[Math.max(0,d-x[0]), f, Math.max(0,o-x[1])];
+  }
+  const skill=t=>t.skillLevel??500, mean=teams.reduce((n,t)=>n+skill(t),0)/teams.length;
+  const names=['division','conference (outside the division)',useConf?'other-conference':'out-of-division'];
+  let stuck=0;
+  const even=typeof App==='undefined' || App.current.settings.noRepeatOpponents!==false;
+  const pk=(a,b)=>[a.id,b.id].sort().join('|');
+  for(let attempt=0;attempt<600;attempt++){
+    const need={}, met={}, sum={}, n={}, pairs=[];
+    teams.forEach(t=>{ need[t.id]=want[t.id].slice(); sum[t.id]=0; n[t.id]=0; });
+    let ok=true;
+    for(let k=0;k<3&&ok;k++){
+      // whole rounds first: everyone meets everyone once before any repeat
+      while(even && teams.some(t=>need[t.id][k]) && teams.every(t=>need[t.id][k]>=teams.filter(o=>o!==t&&cat(t,o)===k).length)){
+        teams.forEach((a,i)=>teams.slice(i+1).forEach(b=>{
+          if(cat(a,b)!==k) return;
+          met[pk(a,b)]=(met[pk(a,b)]||0)+1; need[a.id][k]--; need[b.id][k]--;
+          pairs.push({a:a.id,b:b.id,sameDiv:k===0,sameConf:useConf&&k<2});
+        }));
+      }
+      const fewest=t=>Math.min(...teams.filter(o=>o!==t&&cat(t,o)===k).map(o=>met[pk(t,o)]||0));
+      for(;;){
+        let a=null, best=0;
+        teams.forEach(t=>{ const v=need[t.id][k]; if(v){ const sc=v+Math.random()*0.9; if(sc>best){ best=sc; a=t; } } });
+        if(!a) break;
+        let b=null, low=Infinity;
+        teams.forEach(o=>{
+          if(o===a||!need[o.id][k]||cat(a,o)!==k) return;
+          if(even){ const m=met[pk(a,o)]||0; if(m>fewest(a)||m>fewest(o)) return; }
+          const key=[a.id,o.id].sort().join('|');
+          let cost=(met[key]||0)*1000-need[o.id][k]*10+Math.random()*9;
+          if(fairOn) cost+=Math.abs((sum[a.id]+skill(o))/(n[a.id]+1)-mean)/20;
+          if(cost<low){ low=cost; b=o; }
+        });
+        if(!b){ ok=false; stuck=k; break; }
+        const key=[a.id,b.id].sort().join('|'); met[key]=(met[key]||0)+1;
+        need[a.id][k]--; need[b.id][k]--;
+        sum[a.id]+=skill(b); n[a.id]++; sum[b.id]+=skill(a); n[b.id]++;
+        pairs.push({a:a.id,b:b.id,sameDiv:k===0,sameConf:useConf&&k<2});
+      }
+    }
+    if(ok) return {pairs};
+  }
+  return {error:`The ${names[stuck]} game counts can't all be met with these group sizes. Try an even number, change the total${even?', or turn off the no-repeat rule':''}.`};
+}
 function generatePerGroupSchedule(){
   const t=App.current, s=t.settings;
   if(t.teams.length<2){ showToast('Add at least 2 teams first'); return; }
@@ -2537,57 +2988,10 @@ function generatePerGroupSchedule(){
     const pk=pairKey(pair.a,pair.b); pairCount[pk]=(pairCount[pk]||0)+1;
     return true;
   }
-  let guard=0;
-  while(guard++<5000){
-    let progressed=false;
-    for(const tm of teams){
-      if(divCount[tm.id]>=divTargetOf[tm.id] || gameCount[tm.id]>=targetOf[tm.id]) continue;
-      const opts = teams.filter(o=>o.id!==tm.id && o.division===tm.division && divCount[o.id]<divTargetOf[o.id] && gameCount[o.id]<targetOf[o.id]);
-      if(!opts.length) continue;
-      opts.sort((a,b)=>{
-        const pa=pairCount[pairKey(tm.id,a.id)]||0, pb=pairCount[pairKey(tm.id,b.id)]||0;
-        if(pa!==pb) return pa-pb;
-        return divCount[a.id]-divCount[b.id];
-      });
-      if(tryAdd({a:tm.id,b:opts[0].id,sameDiv:true,sameConf:s.useConferences&&tm.conference===opts[0].conference})) progressed=true;
-    }
-    if(!progressed) break;
-  }
-  if(s.useConferences){
-    guard=0;
-    while(guard++<5000){
-      let progressed=false;
-      for(const tm of teams){
-        if(confCount[tm.id]>=confTargetOf[tm.id] || gameCount[tm.id]>=targetOf[tm.id]) continue;
-        const opts=teams.filter(o=>o.id!==tm.id && o.conference===tm.conference && o.division!==tm.division && confCount[o.id]<confTargetOf[o.id] && gameCount[o.id]<targetOf[o.id]);
-        if(!opts.length) continue;
-        opts.sort((a,b)=>{
-          const pa=pairCount[pairKey(tm.id,a.id)]||0, pb=pairCount[pairKey(tm.id,b.id)]||0;
-          if(pa!==pb) return pa-pb;
-          return confCount[a.id]-confCount[b.id];
-        });
-        if(tryAdd({a:tm.id,b:opts[0].id,sameDiv:false,sameConf:true})) progressed=true;
-      }
-      if(!progressed) break;
-    }
-  }
-  guard=0;
-  while(guard++<8000){
-    let progressed=false;
-    for(const tm of teams){
-      if(gameCount[tm.id]>=targetOf[tm.id]) continue;
-      const opts=teams.filter(o=>o.id!==tm.id && gameCount[o.id]<targetOf[o.id]);
-      if(!opts.length) continue;
-      opts.sort((a,b)=>{
-        const pa=pairCount[pairKey(tm.id,a.id)]||0, pb=pairCount[pairKey(tm.id,b.id)]||0;
-        if(pa!==pb) return pa-pb;
-        return gameCount[a.id]-gameCount[b.id];
-      });
-      const opp=opts[0];
-      if(tryAdd({a:tm.id,b:opp.id,sameDiv:tm.division===opp.division,sameConf:s.useConferences&&tm.conference===opp.conference})) progressed=true;
-    }
-    if(!progressed) break;
-  }
+  const done={}; teams.forEach(tm=>done[tm.id]=[divCount[tm.id], gameCount[tm.id]-divCount[tm.id]]);
+  const solved=solveMatchups(teams, tm=>({total:targetOf[tm.id], div:divTargetOf[tm.id], conf:confTargetOf[tm.id]}), s.useConferences, done, false);
+  if(solved.error){ showToast(solved.error); return; }
+  chosen.push(...solved.pairs);
   if(s.shuffleScheduleOrder){ for(let i=chosen.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [chosen[i],chosen[j]]=[chosen[j],chosen[i]]; } }
   const pairGroups={};
   chosen.forEach(pair=>{ const k=pairKey(pair.a,pair.b); (pairGroups[k]=pairGroups[k]||[]).push(pair); });
@@ -2629,7 +3033,10 @@ function generatePerGroupSchedule(){
     });
   }
   newGames.push(...singleGames);
-  t.games = t.games.filter(g=>g.isPlayoff).concat(newGames);
+  if(s.divisionNames.every(d=>!getPerGroupConfig(d).seriesScheduling.enabled)) packWeeks(newGames);
+  if(s.divisionNames.every(d=>!getPerGroupConfig(d).seriesScheduling.enabled)) balanceHomeAway(newGames); else balanceSeries(newGames);
+  shuffleMatchups(newGames);
+   t.games = t.games.filter(g=>g.isPlayoff).concat(newGames);
   scheduleSave(); renderTab();
   const totalWeeks = Math.max(...newGames.map(g=>g.week), 0);
   showToast(`Generated ${newGames.length} games across ${totalWeeks} weeks (per-division scheduling)`);
@@ -2702,62 +3109,9 @@ function autoGenerateSchedule(){
     const pk=pairKey(pair.a,pair.b); pairCount[pk]=(pairCount[pk]||0)+1;
     return true;
   }
-  let guard=0;
-  while(guard++<5000){
-    let progressed=false;
-    for(const tm of passOrder()){
-      if(divCount[tm.id] >= divTarget || gameCount[tm.id]>=target) continue;
-      const opts = teams.filter(o=>o.id!==tm.id && o.division===tm.division && divCount[o.id]<divTarget && gameCount[o.id]<target);
-      if(!opts.length) continue;
-      opts.sort((a,b)=>{
-        if(fairnessOn){ const fc=fairnessCompare(tm.id,a.id,b.id); if(fc!==0) return fc; }
-        const pa=pairCount[pairKey(tm.id,a.id)]||0, pb=pairCount[pairKey(tm.id,b.id)]||0;
-        if(pa!==pb) return pa-pb;
-        return divCount[a.id]-divCount[b.id];
-      });
-      const opp=opts[0];
-      if(tryAdd({a:tm.id,b:opp.id,sameDiv:true,sameConf:s.useConferences&&tm.conference===opp.conference},true)) progressed=true;
-    }
-    if(!progressed) break;
-  }
-  if(s.useConferences && confTarget>0){
-    guard=0;
-    while(guard++<5000){
-      let progressed=false;
-      for(const tm of passOrder()){
-        if(confCount[tm.id]>=confTarget || gameCount[tm.id]>=target) continue;
-        const opts=teams.filter(o=>o.id!==tm.id && o.conference===tm.conference && o.division!==tm.division && confCount[o.id]<confTarget && gameCount[o.id]<target);
-        if(!opts.length) continue;
-        opts.sort((a,b)=>{
-          if(fairnessOn){ const fc=fairnessCompare(tm.id,a.id,b.id); if(fc!==0) return fc; }
-          const pa=pairCount[pairKey(tm.id,a.id)]||0, pb=pairCount[pairKey(tm.id,b.id)]||0;
-          if(pa!==pb) return pa-pb;
-          return confCount[a.id]-confCount[b.id];
-        });
-        const opp=opts[0];
-        if(tryAdd({a:tm.id,b:opp.id,sameDiv:false,sameConf:true},true)) progressed=true;
-      }
-      if(!progressed) break;
-    }
-  }
-  guard=0;
-  while(guard++<8000){
-    let progressed=false;
-    for(const tm of passOrder()){
-      if(gameCount[tm.id]>=target) continue;
-      const opts=teams.filter(o=>o.id!==tm.id && gameCount[o.id]<target);
-      if(!opts.length) continue;
-      opts.sort((a,b)=>{
-        if(fairnessOn){ const fc=fairnessCompare(tm.id,a.id,b.id); if(fc!==0) return fc; }
-        const pa=pairCount[pairKey(tm.id,a.id)]||0, pb=pairCount[pairKey(tm.id,b.id)]||0;
-        if(pa!==pb) return pa-pb;
-        return gameCount[a.id]-gameCount[b.id];
-      });
-      const opp=opts[0];
-      if(tryAdd({a:tm.id,b:opp.id,sameDiv:tm.division===opp.division,sameConf:s.useConferences&&tm.conference===opp.conference},true)) progressed=true;
-    }
-    if(!progressed) break;
-  }
+  const solved=solveMatchups(teams, ()=>({total:target, div:s.divisionGamesPerTeam||0, conf:s.conferenceGamesPerTeam||0}), s.useConferences, {}, fairnessOn);
+  if(solved.error){ showToast(solved.error); return; }
+  chosen.push(...solved.pairs);
   if(s.shuffleScheduleOrder){
     for(let i=chosen.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [chosen[i],chosen[j]]=[chosen[j],chosen[i]]; }
   }
@@ -2787,7 +3141,10 @@ function autoGenerateSchedule(){
   const newGames = chosen.map(pair=>({id:uid('g'), week:pair.week, home:pair.home, away:pair.away, homeScore:null, awayScore:null, ot:false, otPointsHome:0, otPointsAway:0, pk:false, time:'', location:'', neutralSite:false, isPlayoff:false, seriesId:null, isDivisionGame:pair.sameDiv}));
   const totalWeeks = Math.max(...newGames.map(g=>g.week), 0);
   ensureLastWeekFull(newGames, totalWeeks);
-  t.games = t.games.filter(g=>g.isPlayoff).concat(newGames);
+  packWeeks(newGames);
+  balanceHomeAway(newGames);
+  shuffleMatchups(newGames);
+   t.games = t.games.filter(g=>g.isPlayoff).concat(newGames);
   scheduleSave(); renderTab();
   showToast(`Generated ${newGames.length} games across ${Math.max(...newGames.map(g=>g.week),0)} weeks`);
 }
@@ -2854,47 +3211,9 @@ function generateSeriesSchedule(){
   const leagueAvgSkillSeries = fairnessOn ? teams.reduce((sum,tm)=>sum+skillOfSeries(tm.id),0)/teams.length : 500;
   const oppSkillSumSeries = {}; teams.forEach(tm=>oppSkillSumSeries[tm.id]=0);
 
-  function pickOpponent(tm){
-    const candidates = teams.filter(o=>o.id!==tm.id && gameCount[o.id]<target);
-    if(!candidates.length) return null;
-    candidates.sort((a,b)=>{
-      const aSameDiv = a.division===tm.division?0:1, bSameDiv=b.division===tm.division?0:1;
-      if(aSameDiv!==bSameDiv) return aSameDiv-bSameDiv;
-      const aSameConf = (s.useConferences && a.conference===tm.conference)?0:1, bSameConf=(s.useConferences && b.conference===tm.conference)?0:1;
-      if(aSameConf!==bSameConf) return aSameConf-bSameConf;
-      const pa=pairGameCount[pairKey(tm.id,a.id)]||0, pb=pairGameCount[pairKey(tm.id,b.id)]||0;
-      if(pa!==pb) return pa-pb;
-      if(fairnessOn){
-        const n = gameCount[tm.id]||0;
-        const avgA=(oppSkillSumSeries[tm.id]+skillOfSeries(a.id))/(n+1), avgB=(oppSkillSumSeries[tm.id]+skillOfSeries(b.id))/(n+1);
-        const fc = Math.abs(avgA-leagueAvgSkillSeries) - Math.abs(avgB-leagueAvgSkillSeries);
-        if(fc!==0) return fc;
-      }
-      return gameCount[a.id]-gameCount[b.id];
-    });
-    return candidates[0];
-  }
-
-  let guard=0;
-  while(guard++<teams.length*30){
-    const candidatesLeft = teams.filter(x=>gameCount[x.id]<target);
-    if(!candidatesLeft.length) break;
-    const tm = candidatesLeft.sort((a,b)=>gameCount[a.id]-gameCount[b.id])[0];
-    const remainingForTeam = target - gameCount[tm.id];
-    if(remainingForTeam<=0) continue;
-    const opp = pickOpponent(tm);
-    if(!opp){ gameCount[tm.id]=target; continue; }
-    let thisLen = Math.min(seriesLen, remainingForTeam, target-gameCount[opp.id]);
-    if(thisLen<=0) continue;
-    const leftoverAfter = remainingForTeam - thisLen;
-    if(sc.remainderHandling==='extendSeries' && leftoverAfter>0 && leftoverAfter<seriesLen){
-      thisLen = Math.min(remainingForTeam, target-gameCount[opp.id]);
-    }
-    seriesList.push({a:tm.id, b:opp.id, games:thisLen});
-    if(fairnessOn){ oppSkillSumSeries[tm.id]+=skillOfSeries(opp.id); oppSkillSumSeries[opp.id]+=skillOfSeries(tm.id); }
-    gameCount[tm.id]+=thisLen; gameCount[opp.id]+=thisLen;
-    pairGameCount[pairKey(tm.id,opp.id)] = (pairGameCount[pairKey(tm.id,opp.id)]||0) + thisLen;
-  }
+  const solved=solveMatchups(teams, ()=>({total:target, div:s.divisionGamesPerTeam||0, conf:s.conferenceGamesPerTeam||0}), s.useConferences, {}, fairnessOn);
+  if(solved.error){ showToast(solved.error); return; }
+  solved.pairs.forEach(x=>seriesList.push({a:x.a, b:x.b, games:1}));
 
   const mergedByPair = {};
   seriesList.forEach(sr=>{
@@ -2945,7 +3264,9 @@ function generateSeriesSchedule(){
     }
   });
   const totalWeeks = Math.max(...newGames.map(g=>g.week), 0);
-  t.games = t.games.filter(g=>g.isPlayoff).concat(newGames);
+  balanceSeries(newGames);
+  shuffleMatchups(newGames);
+   t.games = t.games.filter(g=>g.isPlayoff).concat(newGames);
   scheduleSave(); renderTab();
   showToast(`Generated ${newGames.length} games in ${finalSeriesList.length} series across ${totalWeeks} weeks`);
 }
@@ -2956,6 +3277,7 @@ function openBulkScheduleModal(){
     <div class="modal-body">
       <label>One game per line, comma-separated: <code>Week, Away Team, Home Team, Date, Time, Location</code></label>
       <div class="muted" style="font-size:11px;margin-bottom:6px;">Only Week, Away, and Home are required \u2014 leave the rest off if you don't have them. Team names must match your current teams exactly (not case-sensitive).</div>
+      <div class="muted" style="font-size:11.5px;margin-bottom:4px;">To enter results at the same time, add a score as away-home at the end of a line, such as <code>1, Hawks, Eagles, 3-2 OT</code>.</div>
       <textarea id="bulkScheduleText" rows="10" placeholder="1, Hawks, Eagles, 2024-09-01, 7:00 PM, City Arena
 1, Wolves, Lions
 2, Eagles, Hawks"></textarea>
@@ -2975,12 +3297,21 @@ function submitBulkSchedule(){
     if(parts.length<3){ skipped.push(line); return; }
     const week = +parts[0];
     const awayName = parts[1], homeName = parts[2];
+    let score=null;
+    const at=parts.findIndex((v,i)=>i>2&&/^\d+\s*-\s*\d+(\s+(\d*OT|SO))?$/i.test(v));
+    if(at>0){ const m=parts.splice(at,1)[0].match(/^(\d+)\s*-\s*(\d+)(?:\s+(\S+))?$/); score={a:+m[1],h:+m[2],x:(m[3]||'').toUpperCase()}; }
     const date = parts[3]||'', time = parts[4]||'', location = parts[5]||'';
     if(!week || isNaN(week)){ skipped.push(line); return; }
     const awayTm = byName[awayName.toLowerCase()], homeTm = byName[homeName.toLowerCase()];
     if(!awayTm || !homeTm || awayTm.id===homeTm.id){ skipped.push(line); return; }
     const isDivisionGame = awayTm.division===homeTm.division;
     t.games.push({id:uid('g'), week, date, home:homeTm.id, away:awayTm.id, homeScore:null, awayScore:null, ot:false, otPointsHome:0, otPointsAway:0, pk:false, time, location, neutralSite:false, isPlayoff:false, seriesId:null, isDivisionGame});
+    if(score&&!(score.a===score.h&&(!t.settings.allowTiesRegular||score.x==='SO'))){
+      const g=t.games[t.games.length-1], so=score.x==='SO', n=parseInt(score.x,10)||1;
+      g.awayScore=score.a; g.homeScore=score.h; g.ot=!!score.x; g.pk=so;
+      g.otPointsHome=g.ot&&score.h>score.a?1:0; g.otPointsAway=g.ot&&score.a>score.h?1:0;
+      g.otList=so?[[0,0]]:Array.from({length:n},(_,i)=>i===n-1?[g.otPointsHome,g.otPointsAway]:[0,0]);
+    }
     added++;
   });
   closeModal(); scheduleSave(); renderTab();
@@ -3019,12 +3350,27 @@ function submitAddGame(){
 function gameStatus(g){
   if(g.homeScore==null) return g.time? `Scheduled \u2014 ${esc(g.time)}` : 'Scheduled';
   if(g.pk) return 'Final (PK)';
-  if(g.ot) return 'Final (OT)';
+  if(g.ot) return `Final (${otLabel(g)})`;
   return 'Final';
 }
+// Runs fn with the season rewound to just before (or just after) a past regular season game
+let asOfCounter=0;
+function asOfGame(gameId, fn){
+  const t=App.current, g=t.games.find(x=>x.id===gameId), mode=App.gameAsOf;
+  if(!g||g.homeScore==null||g.isPlayoff||g.isTiebreakerGame||!mode||mode==='now') return fn();
+  const games=t.games, version=App.dataVersion, odds=App.oddsCache;
+  const keep=x=>!x.isPlayoff&&!x.isTiebreakerGame&&(x.week<g.week||(mode==='after'&&x.week===g.week));
+  t.games=games.map(x=>keep(x)?x:{...x, homeScore:null, awayScore:null, ot:false, pk:false, otPointsHome:0, otPointsAway:0});
+  App.dataVersion='asof'+(++asOfCounter); App.oddsCache=null;
+  try{ return fn(); } finally { t.games=games; App.dataVersion=version; App.oddsCache=odds; }
+}
 function openGameModal(gameId){
-  const t=App.current, g=t.games.find(x=>x.id===gameId);
-  if(!g) return;
+  const g0=App.current.games.find(x=>x.id===gameId);
+  if(!g0) return;
+  asOfGame(gameId, ()=>drawGameModal(gameId, g0));
+}
+function drawGameModal(gameId, original){
+  const t=App.current, g=original;
   const p=t.settings.playoffs;
   const otAllowed = g.isPlayoff? p.otEnabledPlayoffs : p.otEnabledRegular;
   const pkAllowed = g.isPlayoff? p.shootoutEnabledPlayoffs : p.shootoutEnabledRegular;
@@ -3071,7 +3417,9 @@ function openGameModal(gameId){
     <div class="modal-body">
       <div class="row"><span class="pill">${g.isPlayoff?(g.isSubPlayoff?'Conf/Div Playoff \u2014 Game '+(g.gameNum||1):'Playoff \u2014 Game '+(g.gameNum||1)):(g.isTiebreakerGame?'Tiebreaker game':'Week '+g.week)}</span><span class="pill">${gameStatus(g)}</span>${g.neutralSite?'<span class="pill">Neutral site</span>':''}${seriesPill}${seriesScorePill(g)}${rivalPillHtml(g.home,g.away)}</div>
       ${isAggDecider?`<div class="muted" style="font-size:11.5px;margin-top:6px;">This is the deciding game of the aggregate series \u2014 ties are allowed here too, but if the combined aggregate score is still tied after this game, it goes to OT/shootout.</div>`:''}
+      ${g.homeScore!=null&&!g.isPlayoff&&!g.isTiebreakerGame?`<div class="row" style="gap:6px;margin-top:8px;align-items:center;"><label style="margin:0;">Records, stats and odds</label><select onchange="App.gameAsOf=this.value;openGameModal('${g.id}')">${[['now','As of today'],['before','Going into this game'],['after','Right after this week']].map(([v,l])=>`<option value="${v}" ${(App.gameAsOf||'now')===v?'selected':''}>${l}</option>`).join('')}</select></div>`:''}
       ${scoreboardHtml(g, ppgAway, ppgHome, awayRecAway, homeRecAtHome)}
+      <details class="mu-edit" ${g.homeScore==null?'open':''}><summary>${g.homeScore==null?'Enter result and game details':'Edit result and game details'}</summary>
       <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:10px;">
         <div><label>Date (optional)</label><input id="gmDate" type="date" value="${esc(g.date||'')}"></div>
         <div><label>Time</label><input id="gmTime" placeholder="e.g. 7:00 PM" value="${esc(g.time||'')}"></div>
@@ -3095,6 +3443,7 @@ function openGameModal(gameId){
         <button class="btn warn" onclick="randomizeOneGame('${g.id}')">\ud83c\udfb2 Randomize this score</button>
         <button class="btn danger" onclick="clearGameScore('${g.id}')">Clear score</button>
       </div>
+      </details>
       <div id="gmInsights">${!g.isTiebreakerGame?insightsPlaceholder('game', g.id):''}</div>
     </div>
     <div class="modal-foot"><button class="btn" onclick="closeModal()">Close</button><button class="btn primary" onclick="submitGameScore('${g.id}')">Save score</button></div>
@@ -3153,15 +3502,16 @@ function matchupStages(teamIdA, teamIdB, gameForOdds, seriesId){
     const regGames = t.games.filter(isRegularSeasonGame);
     const prior = regGames.filter(g=>((g.home===teamIdA&&g.away===teamIdB)||(g.home===teamIdB&&g.away===teamIdA)) && g.homeScore!=null);
     return `<h4 style="margin-top:12px;">Previous matchups this season</h4>
+    ${seriesRecordHtml(teamIdA, teamIdB, prior)}
     ${prior.length? `<div class="col">${prior.map(g=>`<div class="row card" style="padding:6px 10px;cursor:pointer;" onclick="closeModal();openGameModal('${g.id}')">
         <span class="muted" style="width:44px;">Wk ${g.week}</span>
-        <span style="flex:1;">${esc(teamName(g.away))} @ ${esc(teamName(g.home))}</span>
-        <span>${g.awayScore} - ${g.homeScore}${g.ot?' OT':''}${g.pk?' PK':''}</span>
+        <span style="flex:1;">${winName(g,g.away)} @ ${winName(g,g.home)}</span>
+        <span>${g.awayScore} - ${g.homeScore}${g.ot?' '+otLabel(g):''}${g.pk?' PK':''}</span>
       </div>`).join('')}</div>` : '<div class="muted">No previous matchups this season.</div>'}`;
   }));
-  if(G.outlook && !isPlayoffGame && noReleg) stages.push(()=>cachedHtml(base+'outlook'+pk, ()=>{
+  if(G.outlook && !isPlayoffGame && noReleg) stages.push(()=>!App._outlookAsked ? '<button class="btn" data-outlook style="margin-top:12px;" onclick="showOutlook(this)">Show playoff outlook</button>' : cachedHtml(base+'outlook'+pk, ()=>{
     const o = simulateOutlookPair(teamIdA, teamIdB, adaptiveSims(150));
-    return `<h4 style="margin-top:12px;">${t.settings.playoffs.enabled?'Playoff outlook':'Title outlook'} (right now)</h4>
+    return `<h4 style="margin-top:12px;">${t.settings.playoffs.enabled?'Playoff outlook':'Title outlook'} (${String(App.dataVersion).startsWith('asof')?(App.gameAsOf==='before'?'going into this game':'after that week'):'right now'})</h4>
     <table class="odds-table"><thead>${outlookHeaderHtml()}</thead><tbody>
       ${outlookRowHtml(esc(teamName(teamIdA)), o.a)}
       ${outlookRowHtml(esc(teamName(teamIdB)), o.b)}
@@ -3273,6 +3623,131 @@ function randomOTValue(s){
   const min=r.otMin||0, max=Math.max(min,r.otMax||1);
   return Math.floor(Math.random()*(max-min+1))+min;
 }
+function decideOvertime(s, homeWins, pkAllowed){
+  const share=s.playoffs.shootoutPct!=null?s.playoffs.shootoutPct:35;
+  const exact=s.randomize.otExact||0, repeat=s.randomize.otRepeat!==false;
+  if(pkAllowed && Math.random()*100<share){
+    const list=Array.from({length:exact||1},()=>[0,0]);
+    return {h:homeWins?1:0, a:homeWins?0:1, pk:true, list};
+  }
+  const decide=()=>{
+    let win=randomOTValue(s)||1, lose=s.randomize.otSuddenDeath?0:randomOTValue(s);
+    if(lose>win){ const x=win; win=lose; lose=x; }
+    if(lose===win) win++;
+    return homeWins?[win,lose]:[lose,win];
+  };
+  const level=()=>{ const v=s.randomize.otSuddenDeath?0:randomOTValue(s); return [v,v]; };
+  const list=[];
+  if(exact){ for(let i=1;i<exact;i++) list.push(level()); }
+  else if(repeat){
+    // chance that any one overtime period ends level
+    const tieChance=s.randomize.otSuddenDeath?0.3:0.2;
+    while(list.length<6 && Math.random()<tieChance) list.push(level());
+  }
+  list.push(decide());
+  return {h:list.reduce((n,x)=>n+x[0],0), a:list.reduce((n,x)=>n+x[1],0), pk:false, list};
+}
+function periodCount(){
+  const r=App.current.settings.randomize;
+  if(r.periods!=null) return r.periods;
+  return r.scoreMax>=30?4 : r.scoreMax>=10?9 : r.scoreMax>=7?3 : 2;
+}
+// Splits a finished score into periods; seeded by the game so it never changes on redraw
+function splitPeriods(g, n){
+  let seed=0; for(const ch of g.id+':'+g.awayScore+'-'+g.homeScore) seed=(seed*31+ch.charCodeAt(0))>>>0;
+  const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
+  const split=total=>{ const a=Array(n).fill(0); for(let i=0;i<total;i++) a[Math.floor(rnd()*n)]++; return a; };
+  const otA=g.ot?(g.otPointsAway||0):0, otH=g.ot?(g.otPointsHome||0):0;
+  const labels=Array.from({length:n},(_,i)=>(n===4?'Q':'')+(i+1));
+  const away=split(Math.max(0,g.awayScore-otA)), home=split(Math.max(0,g.homeScore-otH));
+  if(g.ot){
+    let list=g.otList||[];
+    const h=list.reduce((t,x)=>t+x[0],0), a=list.reduce((t,x)=>t+x[1],0);
+    const fits=g.pk ? !h&&!a : h===otH&&a===otA;
+    if(!list.length||!fits) list=[g.pk?[0,0]:[otH,otA]];
+    list.forEach((x,i)=>{ labels.push(i?(i+1)+'OT':'OT'); home.push(x[0]); away.push(x[1]); });
+    if(g.pk){ labels.push('SO'); home.push(otH); away.push(otA); }
+  }
+  return {labels,away,home};
+}
+function otLabel(g){
+  const list=g.otList||[];
+  const h=list.reduce((n,x)=>n+x[0],0), a=list.reduce((n,x)=>n+x[1],0);
+  const fits=g.pk ? !h&&!a : h===g.otPointsHome&&a===g.otPointsAway;
+  return list.length>1&&fits ? list.length+'OT' : 'OT';
+}
+// Offense raises a team's scoring, the opponent's defense lowers it (500 = average)
+function applyOffenseDefense(s, g, pair){
+  const r=s.randomize, v=(id,k)=>{ const t=teamById(id); return t&&t[k]!=null?t[k]:500; };
+  const span=Math.max(1, r.scoreMax-r.scoreMin)*0.3;
+  const adj=(score,off,def)=>{ const d=(off-def)/999*span, whole=Math.floor(d); return clamp(score+whole+(Math.random()<d-whole?1:0), r.scoreMin, r.scoreMax); };
+  return {h:adj(pair.h, v(g.home,'offense'), v(g.away,'defense')), a:adj(pair.a, v(g.away,'offense'), v(g.home,'defense'))};
+}
+// Splits "Team Name - value - value" from the right, so names may contain dashes
+function dashParts(line, values){
+  const p=line.split(/\s+[-\u2013\u2014]\s+/);
+  return p.length>values ? [p.slice(0,p.length-values).join(' - '), ...p.slice(-values)].map(x=>x.trim()) : null;
+}
+function teamByName(n){
+  const q=n.trim().toLowerCase(), list=App.current.teams;
+  return list.find(t=>t.name.trim().toLowerCase()===q) || list.find(t=>(t.abbr||'').toLowerCase()===q);
+}
+function bulkRun(boxId, handle){
+  const bad=[]; let done=0;
+  document.getElementById(boxId).value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(line=>{ handle(line)?done++:bad.push(line); });
+  if(done){ scheduleSave(); renderTab(); }
+  const box=document.getElementById(boxId);
+  if(bad.length){ if(box) box.value=bad.join('\n'); showToast(`Saved ${done}. ${bad.length} line(s) not accepted are left in the box.`); }
+  else { if(boxId==='bulkScores') closeModal(); else if(box) box.value=''; showToast(`Saved ${done}`); }
+}
+function bulkAddRatings(){
+  bulkRun('bulkRatings', line=>{
+    const p=dashParts(line,2), tm=p&&teamByName(p[0]);
+    if(!tm||!/^\d+$/.test(p[1])||!/^\d+$/.test(p[2])) return false;
+    tm.offense=clamp(+p[1],1,1000); tm.defense=clamp(+p[2],1,1000); return true;
+  });
+}
+function bulkAddAbbr(){
+  bulkRun('bulkAbbr', line=>{
+    const p=dashParts(line,1), tm=p&&teamByName(p[0]);
+    if(!tm||!/^[A-Za-z0-9]{2,4}$/.test(p[1])) return false;
+    tm.abbr=p[1].toUpperCase(); return true;
+  });
+}
+function openBulkScores(){
+  openModal(`<div class="modal-head"><h3 style="margin:0;">Bulk add scores</h3><button class="xbtn" onclick="closeModal()">\u2715</button></div>
+    <div class="modal-body"><label>One game per line: <code>Week - Team - Score - Team - Score</code></label>
+    <div class="muted" style="font-size:11px;margin-bottom:6px;">Add " - OT", " - 2OT" or " - SO" at the end if needed. The week picks which meeting gets the score.</div>
+    <textarea id="bulkScores" rows="10" placeholder="1 - Hawks - 3 - Eagles - 2\n8 - Eagles - 4 - Hawks - 3 - OT"></textarea></div>
+    <div class="modal-foot"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="submitBulkScores()">Add scores</button></div>`,'wide');
+}
+function submitBulkScores(){
+  const t=App.current;
+  bulkRun('bulkScores', line=>{
+    let extra='';
+    const tail=line.match(/\s+[-\u2013\u2014]\s+(\d*OT|SO|PK)$/i);
+    if(tail){ extra=tail[1].toUpperCase(); line=line.slice(0,tail.index); }
+    const wk=line.match(/^(?:week\s*)?(\d+)\s+[-\u2013\u2014]\s+/i);
+    if(!wk) return false;
+    const week=+wk[1]; line=line.slice(wk[0].length);
+    const p=dashParts(line,3); if(!p||!/^\d+$/.test(p[1])||!/^\d+$/.test(p[3])) return false;
+    const one=teamByName(p[0]), two=teamByName(p[2]); if(!one||!two||one===two) return false;
+    const g=t.games.filter(x=>!x.isPlayoff&&!x.isTiebreakerGame&&x.homeScore==null&&x.week===week&&((x.home===one.id&&x.away===two.id)||(x.home===two.id&&x.away===one.id))).sort((a,b)=>a.week-b.week)[0];
+    if(!g) return false;
+    const h=g.home===one.id?+p[1]:+p[3], a=g.home===one.id?+p[3]:+p[1];
+    const so=extra==='SO'||extra==='PK';
+    if(a===h&&(!t.settings.allowTiesRegular||so)) return false;
+    g.homeScore=h; g.awayScore=a; g.ot=!!extra; g.pk=so;
+    g.otPointsHome=g.ot&&h>a?1:0; g.otPointsAway=g.ot&&a>h?1:0;
+    const n=parseInt(extra,10)||1;
+    g.otList=so?[[0,0]]:Array.from({length:n},(_,i)=>i===n-1?[g.otPointsHome,g.otPointsAway]:[0,0]);
+    return true;
+  });
+}
+function setTeamRating(teamId, key, val){
+  const tm=teamById(teamId);
+  if(tm){ tm[key]=clamp(Math.round(+val)||500,1,1000); scheduleSave(); }
+}
 function computeRandomScore(g, s){
   const p=s.playoffs;
   const otAllowed = g.isPlayoff? p.otEnabledPlayoffs : p.otEnabledRegular;
@@ -3280,7 +3755,7 @@ function computeRandomScore(g, s){
   const allowTies = g.isPlayoff ? false : s.allowTiesRegular;
   const homeWins = Math.random()*100 < computeHomeWinPct(s, g.home, g.away);
   let h,a;
-  if(s.randomize.useSkillLevels){ const pair=skillAwareScorePair(s, g.home, g.away, homeWins); h=pair.h; a=pair.a; }
+  if(s.randomize.useSkillLevels){ const pair=applyOffenseDefense(s, g, skillAwareScorePair(s, g.home, g.away, homeWins)); h=pair.h; a=pair.a; }
   else { h=randomScoreValue(s); a=randomScoreValue(s); }
   let ot=false, pk=false, otPointsHome=0, otPointsAway=0;
   if(h===a){
@@ -3292,18 +3767,8 @@ function computeRandomScore(g, s){
     } else if(allowTies){
     } else if(otAllowed){
       ot=true;
-      if(s.randomize.otSuddenDeath){
-        const pts=randomOTValue(s)||1;
-        if(homeWins){ otPointsHome=pts; } else { otPointsAway=pts; }
-      } else {
-        otPointsHome=randomOTValue(s);
-        otPointsAway=randomOTValue(s);
-      }
-      h+=otPointsHome; a+=otPointsAway;
-      if(h===a){
-        if(pkAllowed){ pk=true; }
-        if(homeWins){ h+=1; otPointsHome+=1; } else { a+=1; otPointsAway+=1; }
-      }
+      const o=decideOvertime(s, homeWins, pkAllowed);
+        otPointsHome=o.h; otPointsAway=o.a; pk=o.pk; h+=o.h; a+=o.a; g.otList=o.list;
     } else {
       if(homeWins) h+=1; else a+=1;
     }
@@ -3347,18 +3812,8 @@ function computeRandomScoreForPlayoffGame(g, s, sObj){
       const homeWins = Math.random()*100 < computeHomeWinPct(s, g.home, g.away);
       if(otAllowed){
         ot=true;
-        if(s.randomize.otSuddenDeath){
-          const pts=randomOTValue(s)||1;
-          if(homeWins){ otPointsHome=pts; } else { otPointsAway=pts; }
-        } else {
-          otPointsHome=randomOTValue(s); otPointsAway=randomOTValue(s);
-        }
-        h+=otPointsHome; a+=otPointsAway;
-        aggA = prior.aPts + (aIsHome?h:a); aggB = prior.bPts + (aIsHome?a:h);
-        if(aggA===aggB){
-          if(pkAllowed) pk=true;
-          if(homeWins){ h+=1; otPointsHome+=1; } else { a+=1; otPointsAway+=1; }
-        }
+        const o=decideOvertime(s, homeWins, pkAllowed);
+        otPointsHome=o.h; otPointsAway=o.a; pk=o.pk; h+=o.h; a+=o.a; g.otList=o.list;
       } else {
         if(homeWins) h+=1; else a+=1;
       }
@@ -3509,7 +3964,7 @@ function ensureTeamLot(tm){
 /* Builds the per-team stat rows plus a comparator for the configured tiebreaker list.
    cmp(r1,r2) < 0 means r1 ranks ahead. `skip` is an optional Set of criteria to ignore. */
 function buildStandingRows(teams, allGames, includePlayoffs, includeCountedSubPlayoffs){
-  const t=App.current, s=t.settings, tb=s.tiebreakers;
+  const t=App.current, s=t.settings; let tb=s.tiebreakers, variant='';
   const games = includePlayoffs? allGames : allGames.filter(g=> includeCountedSubPlayoffs ? isRegularSeasonGame(g) : !g.isPlayoff);
   const regGames = games.filter(g=>!g.isTiebreakerGame);
   const tbGames = games.filter(g=>g.isTiebreakerGame && g.homeScore!=null && g.awayScore!=null);
@@ -3585,7 +4040,7 @@ function buildStandingRows(teams, allGames, includePlayoffs, includeCountedSubPl
 
   let SKIP=null, grpCache={}, miniCache={};
   const group=(idx,r1)=>{
-    const ck=idx+'|'+r1.team.id;
+    const ck=variant+idx+'|'+r1.team.id;
     if(grpCache[ck]) return grpCache[ck];
     const g=rows.filter(x=>{
       if(x===r1) return true;
@@ -3608,7 +4063,17 @@ function buildStandingRows(teams, allGames, includePlayoffs, includeCountedSubPl
     const id1=r1.team.id, id2=r2.team.id;
     switch(key){
       case 'points': return r2.points-r1.points;
+      case (String(key).startsWith('cust_')?key:null): return customDiff(key,r1.team.id,r2.team.id);
       case 'pointDiff': return r2.diff-r1.diff;
+      case 'soWins': return r2.pkw-r1.pkw;
+      case 'regLosses': return (r1.l-r1.otl-r1.pkl)-(r2.l-r2.otl-r2.pkl);
+      case 'ppg': return (r2.gp?r2.points/r2.gp:0)-(r1.gp?r1.points/r1.gp:0);
+      case 'gfpg': return (r2.gp?r2.pf/r2.gp:0)-(r1.gp?r1.pf/r1.gp:0);
+      case 'gapg': return (r1.gp?r1.pa/r1.gp:0)-(r2.gp?r2.pa/r2.gp:0);
+      case 'ptsFromWins': case 'ptsFromTies': case 'ptsFromLosses': {
+        const c=App.current.settings.scoring, v=r=>key==='ptsFromTies'?r.t*c.tie : key==='ptsFromWins'?(r.w-r.otw-r.pkw)*c.win+r.otw*c.otWin+r.pkw*c.pkWin : (r.l-r.otl-r.pkl)*c.loss+r.otl*c.otLoss+r.pkl*c.pkLoss;
+        return v(r2)-v(r1);
+      }
       case 'pointsFor': return r2.pf-r1.pf;
       case 'pointsAgainst': return r1.pa-r2.pa;
       case 'winPct': return r2.pct-r1.pct;
@@ -3654,7 +4119,26 @@ function buildStandingRows(teams, allGames, includePlayoffs, includeCountedSubPl
     }
     return 0;
   }
+  // Which order applies to these two: depends on everyone level with them on the first criterion
+  function situation(r1,r2){
+    const rules=s.tieRules; if(!rules||!tb.length) return '';
+    if(Math.abs(cmpKey(tb[0],r1,r2,0))>1e-9) return '';
+    const level=rows.filter(x=>Math.abs(cmpKey(tb[0],x,r1,0))<1e-9).length;
+    const sameConf=!s.useConferences||r1.team.conference===r2.team.conference;
+    const above=rows.filter(x=>cmpKey(tb[0],x,r1,0)<-1e-9).length, po=s.playoffs;
+    const cut=!po.enabled?0 : rows.length===t.teams.length&&po.basis==='league'?po.teamsCount : rows.length<t.teams.length&&po.basis!=='league'?po.perGroupCount : 0;
+    if(rules.spot&&rules.spot.length&&above<cut&&above+level>cut) return 'spot';
+    if(rules.title&&rules.title.length&&above===0) return 'title';
+    const kind=level>2?'multi' : r1.team.division===r2.team.division?'div' : sameConf?'conf' : 'inter';
+    return rules[kind]&&rules[kind].length?kind:'';
+  }
+  const listFor=(r1,r2)=>{ const k=situation(r1,r2); return k?[s.tiebreakers[0]].concat(s.tieRules[k].filter(x=>x!==s.tiebreakers[0])):s.tiebreakers; };
   function cmp(r1,r2,skip){
+    const kind=situation(r1,r2), main=tb;
+    if(kind){ tb=listFor(r1,r2); variant=kind; }
+    try{ return cmpList(r1,r2,skip); } finally { tb=main; variant=''; }
+  }
+  function cmpList(r1,r2,skip){
     SKIP=skip||null;
     for(let i=0;i<tb.length;i++){
       const k=tb[i];
@@ -3664,14 +4148,17 @@ function buildStandingRows(teams, allGames, includePlayoffs, includeCountedSubPl
     }
     SKIP=null; return 0;
   }
-  return {rows, cmp, cmpKey, tb};
+  return {rows, cmp, cmpKey, tb, listFor};
 }
 function standingsRows(teams, allGames, includePlayoffs, includeCountedSubPlayoffs){
   const B=buildStandingRows(teams, allGames, includePlayoffs, includeCountedSubPlayoffs);
   const rows=B.rows;
+  const favor=App._favor, skip=favor ? new Set(TIE_SKIP) : null;
+  if(favor){ const at=B.tb.indexOf('extraGame'); if(at>=0) B.tb.slice(at).forEach(k=>skip.add(k)); }
   rows.sort((r1,r2)=>{
-    const d=B.cmp(r1,r2);
+    const d=B.cmp(r1,r2,skip||undefined);
     if(d) return d;
+    if(favor){ if(r1.team.id===favor.id) return -favor.dir; if(r2.team.id===favor.id) return favor.dir; return r1.team.name.localeCompare(r2.team.name); }
     // Inside a Monte Carlo batch, break a genuine tie randomly (fresh coin flip per sim)
     // rather than always favouring the same team alphabetically. Real, single-shot standings
     // break ties alphabetically for a stable, predictable table.
@@ -3691,16 +4178,26 @@ function computeTieGroups(){
     const B=buildStandingRows(pool.teams, t.games, false);
     const rows=B.rows.filter(r=>r.gp>0);
     rows.sort((a,b)=>B.cmp(a,b,TIE_SKIP) || a.team.name.localeCompare(b.team.name));
+    // If tiebreaker games are on and a playoff spot or first place is at stake,
+    // criteria listed below the game must not settle the tie first.
+    const at=B.tb.indexOf('extraGame');
+    const before=new Set(TIE_SKIP), after=new Set(['lots','alphabetical']);
+    if(at>=0) B.tb.forEach((k,n)=>{ if(n>at){ before.add(k); after.add(k); } });
+    const regGames=t.games.filter(isRegularSeasonGame);
+    const made=at>=0 ? computeMadeSet(standingsRows(t.teams, regGames, false), regGames) : null;
     let i=0;
     while(i<rows.length){
-      let j=i+1;
-      while(j<rows.length && B.cmp(rows[i],rows[j],TIE_SKIP)===0) j++;
+      let j=i+1, skip=new Set(['lots','alphabetical']);
+      while(at>=0 && j<rows.length && B.cmp(rows[i],rows[j],before)===0) j++;
+      const inCount=at>=0 ? rows.slice(i,j).filter(r=>made.has(r.team.id)).length : 0;
+      if(at>=0 && j-i>=2 && (i===0 || (inCount>0 && inCount<j-i))) skip=after;
+      else { j=i+1; while(j<rows.length && B.cmp(rows[i],rows[j],TIE_SKIP)===0) j++; }
       if(j-i>=2){
         const grp=rows.slice(i,j);
         // already settled? every adjacent pair is separated once game results / manual picks are applied
-        const probe=grp.slice().sort((a,b)=>B.cmp(a,b,new Set(['lots','alphabetical'])) || a.team.name.localeCompare(b.team.name));
+        const probe=grp.slice().sort((a,b)=>B.cmp(a,b,skip) || a.team.name.localeCompare(b.team.name));
         let resolved=true;
-        for(let k=0;k<probe.length-1;k++){ if(B.cmp(probe[k],probe[k+1],new Set(['lots','alphabetical']))===0){ resolved=false; break; } }
+        for(let k=0;k<probe.length-1;k++){ if(B.cmp(probe[k],probe[k+1],skip)===0){ resolved=false; break; } }
         out.push({pool:pool.name, start:i+1, rows:grp, order:probe.map(r=>r.team.id), resolved});
       }
       i=j;
@@ -3962,40 +4459,41 @@ function periodScoresFor(g){
   return ps;
 }
 function lineScoreCard(g){
-  const ps=periodScoresFor(g);
-  let labels, away, home;
-  if(ps){ labels=ps.labels||ps.away.map((x,i)=>String(i+1)); away=ps.away; home=ps.home; }
-  else if(g.homeScore!=null && g.ot && (g.otPointsHome||g.otPointsAway)){
-    labels=['Reg','OT']; away=[g.awayScore-(g.otPointsAway||0), g.otPointsAway||0]; home=[g.homeScore-(g.otPointsHome||0), g.otPointsHome||0];
-  } else return '';
-  const abbr=id=>{ const w=String(teamName(id)).trim().split(/\s+/); return (w.length>1?w.map(x=>x[0]).join('')+w[w.length-1].slice(1):w[0]).slice(0,3).toUpperCase(); };
+  const n=periodCount();
+  if(!n || g.homeScore==null) return '';
+  const ps=periodScoresFor(g) || splitPeriods(g, n);
+  const labels=ps.labels||ps.away.map((x,i)=>String(i+1)), away=ps.away, home=ps.home;
+  const abbr=id=>{ const own=(teamById(id)||{}).abbr; if(own) return own; const w=String(teamName(id)).trim().split(/\s+/); return (w.length>1?w.map(x=>x[0]).join('')+w[w.length-1].slice(1):w[0]).slice(0,3).toUpperCase(); };
   const row=(id,arr,total)=>`<tr><td class="ls-t">${teamBadgeHtml(id)}${esc(abbr(id))}</td>${arr.map(v=>`<td>${v}</td>`).join('')}<td class="ls-tot">${total}</td></tr>`;
   return `<div class="ls-wrap"><table class="ls-tbl"><thead><tr><th></th>${labels.map(l=>`<th>${esc(l)}</th>`).join('')}<th>T</th></tr></thead><tbody>${row(g.away,away,g.awayScore)}${row(g.home,home,g.homeScore)}</tbody></table></div>`;
 }
 function scoreboardHtml(g, ppgAway, ppgHome, awayRecAway, homeRecAtHome){
   const played=g.homeScore!=null, awayWon=played&&g.awayScore>g.homeScore, homeWon=played&&g.homeScore>g.awayScore;
   const seeds=gameSeeds(g);
-  const row=(id, side, score, won, extra)=>{
-    const place=placementText(id), seed=seeds[id];
-    return `<div class="sb-team${won?' won':''}${played&&!won&&g.homeScore!==g.awayScore?' lost':''}" style="${teamFadeStyle(id,0.6)}">
-      <div class="sb-lead">${seed?`<span class="sb-seed" title="Playoff seed">${seed}</span>`:''}</div>
-      <div class="sb-id">
-        <div class="sb-name">${teamBadgeHtml(id)}${esc(teamName(id))} <span class="sb-side">${side}</span></div>
-        <div class="sb-rec">${teamRecordLines(id)}</div>
-        ${place?`<div class="sb-place">${place}</div>`:''}
-        <div class="sb-sub">${extra}</div>
-      </div>
-      <div class="sb-score">${won?'<span class="sb-arrow">\u25c0</span>':''}${played?score:'\u2013'}</div>
-    </div>`;
-  };
-  return `<div class="scoreboard">
-    ${row(g.away,'AWAY',g.awayScore,awayWon,`PPG ${ppgAway} \u00b7 Away ${formatRecord(awayRecAway)}`)}
-    ${row(g.home,'HOME',g.homeScore,homeWon,`PPG ${ppgHome} \u00b7 Home ${formatRecord(homeRecAtHome)}`)}
+  const tied=played&&g.homeScore===g.awayScore;
+  const emblem=id=>{ const tm=teamById(id)||{}, w=String(teamName(id)).trim().split(/\s+/);
+    const ab=tm.abbr||(w.length>1?w.map(x=>x[0]).join('')+w[w.length-1].slice(1):w[0]).slice(0,3).toUpperCase();
+    const c=[tm.color||'#4b5563'].concat(tm.extraColors||[]);
+    return `<div class="mu-logo" style="background:${esc(c[0])};border-color:${esc(c[1]||'rgba(255,255,255,.25)')};">${esc(ab)}</div>`; };
+  const side=(id,label,won)=>{ const place=placementText(id), seed=seeds[id];
+    return `<div class="mu-team${played&&!won&&!tied?' lost':''}">${emblem(id)}
+      <div class="mu-name">${seed?`<span class="mu-seed">${seed}</span> `:''}${esc(teamName(id))}</div>
+      <div class="mu-meta">${teamRecordLines(id)}</div>${place?`<div class="mu-meta">${place}</div>`:''}<div class="mu-tag">${label}</div></div>`; };
+  const num=(v,won)=>`<span class="mu-score${played&&!won&&!tied?' lost':''}">${played?v:'\u2013'}</span>`;
+  const status=played?'Final'+(g.ot?' / '+otLabel(g):'')+(g.pk?' (SO)':''):(g.time||'Upcoming');
+  const stage=g.isPlayoff?'Playoffs \u00b7 Game '+(g.gameNum||1):g.isTiebreakerGame?'Tiebreaker':'Week '+g.week;
+  const where=[g.date,g.location].filter(Boolean).map(esc).join(' \u00b7 ');
+  const stat=(a,label,h)=>`<div class="mu-stat"><span>${a}</span><em>${label}</em><span>${h}</span></div>`;
+  return `<div class="scoreboard mu">
+    <div class="sb-head"><strong>${stage}</strong><span>${where}</span></div>
+    <div class="mu-main">${side(g.away,'Away',awayWon)}
+      <div class="mu-mid"><div class="mu-scores">${num(g.awayScore,awayWon)}<span class="mu-dash">\u2013</span>${num(g.homeScore,homeWon)}</div><div class="mu-status">${status}</div></div>
+      ${side(g.home,'Home',homeWon)}</div>
     ${lineScoreCard(g)}
+    <div class="mu-stats">${stat(ppgAway,'Points per game',ppgHome)}${stat(formatRecord(awayRecAway),'Away / Home record',formatRecord(homeRecAtHome))}</div>
   </div>`;
 }
 
-/* ---------- Tiebreakers tab (standings) ---------- */
 function standingsTabsHtml(){
   const cur=App.standingsTab||'table';
   return `<div class="row"><button class="btn ${cur==='table'?'primary':''}" onclick="App.standingsTab='table';renderTab();">\ud83d\udcca Standings</button><button class="btn ${cur==='ties'?'primary':''}" onclick="App.standingsTab='ties';renderTab();">\u2696\ufe0f Tiebreakers</button></div>`;
@@ -4023,6 +4521,9 @@ function tbDecisiveDetail(key,a,b,clusterIds){
     case 'h2hDiff': { const x=mini(a),y=mini(b); d=`${tbSign(x.diff)} vs ${tbSign(y.diff)} among the tied teams`; break; }
     case 'h2hFor': { const x=mini(a),y=mini(b); d=`${x.pf} vs ${y.pf} scored among the tied teams`; break; }
     case 'h2hWins': { const x=mini(a),y=mini(b); d=`${x.w} vs ${y.w} wins among the tied teams`; break; }
+    case (String(key).startsWith('cust_')?key:null): d=`${customValue(key,a.team.id)} vs ${customValue(key,b.team.id)}`; break;
+    case 'soWins': d=`${a.pkw} vs ${b.pkw} shootout wins`; break;
+    case 'regLosses': d=`${a.l-a.otl-a.pkl} vs ${b.l-b.otl-b.pkl} regulation losses`; break;
     case 'extraGame': d='tiebreaker game'; break;
     case 'manualPick': d='picked by you'; break;
     case 'lots': d='drawing of lots'; break;
@@ -4031,6 +4532,17 @@ function tbDecisiveDetail(key,a,b,clusterIds){
     default: d='';
   }
   return {lab, d};
+}
+function tieStatsTable(c, made, start){
+  return `<div style="overflow-x:auto;margin:6px 0;"><table><thead><tr><th>Team</th><th>Pts</th><th>W-L-T</th><th>GP</th><th>Diff</th>${made?'<th>Playoffs now</th>':''}</tr></thead><tbody>${c.map((r,i)=>`<tr><td>${start+i}. ${esc(r.team.name)}</td><td>${r.points}</td><td>${r.w}-${r.l}-${r.t}</td><td>${r.gp}</td><td>${r.diff>0?'+':''}${r.diff}</td>${made?`<td><strong>${made.has(r.team.id)?'In':'Out'}</strong></td>`:''}</tr>`).join('')}</tbody></table></div>`;
+}
+function tieCompareHtml(B, a, b, ids){
+  const use=B.listFor(a,b); let decided=false;
+  const lines=use.map((k,i)=>{
+    const d=B.cmpKey(k,a,b,i), info=tbDecisiveDetail(k,a,b,ids), hit=!decided&&Math.abs(d)>1e-9; if(hit) decided=true;
+    return `<div style="padding:3px 6px;border-radius:6px;${hit?'background:rgba(31,143,78,.3);font-weight:700;':decided?'opacity:.55;':''}">${i+1}. ${info.lab}${info.d?': '+info.d:''} <span class="muted">${hit?'\u2190 breaks the tie':Math.abs(d)<=1e-9?'level':''}</span></div>`;
+  }).join('');
+  return `<details style="margin-top:4px;"><summary>Every category: ${esc(a.team.name)} vs ${esc(b.team.name)}</summary>${lines}</details>`;
 }
 function tiebreakerPoolCard(title, teams){
   const t=App.current, tb=t.settings.tiebreakers;
@@ -4047,12 +4559,13 @@ function tiebreakerPoolCard(title, teams){
   clusters.push(cur);
   const ties=clusters.filter(c=>c.length>1);
   if(!hasPlayedRegularGame()) return '';
+  const reg=t.games.filter(isRegularSeasonGame), made=t.settings.playoffs.enabled?computeMadeSet(standingsRows(t.teams,reg,false),reg):null;
   const body=ties.length ? ties.map(c=>{
     const start=rows.indexOf(c[0])+1, end=start+c.length-1, ids=c.map(r=>r.team.id);
     const steps=[]; let unresolved=false;
     for(let i=0;i<c.length-1;i++){
       const a=c[i], b=c[i+1]; let by=null;
-      for(let k=0;k<tb.length;k++){ const d=B.cmpKey(tb[k],a,b,k); if(Math.abs(d)>1e-9){ by=tb[k]; break; } }
+      const use=B.listFor(a,b); for(let k=0;k<use.length;k++){ const d=B.cmpKey(use[k],a,b,k); if(Math.abs(d)>1e-9){ by=use[k]; break; } }
       if(!by){ unresolved=true; steps.push(`<div class="tbstep warn"><span class="tbpos">${start+i}</span><span><strong>${esc(a.team.name)}</strong> over ${esc(b.team.name)} \u2014 <em>still level on every criterion</em>, placed alphabetically</span></div>`); }
       else { const info=tbDecisiveDetail(by,a,b,ids); steps.push(`<div class="tbstep"><span class="tbpos">${start+i}</span><span><strong>${esc(a.team.name)}</strong> over ${esc(b.team.name)} \u2014 decided by <span class="tbkey">${esc(info.lab)}</span>${info.d?` <span class="muted">(${info.d})</span>`:''}</span></div>`); }
     }
@@ -4060,13 +4573,16 @@ function tiebreakerPoolCard(title, teams){
     return `<div class="tbcluster${unresolved?' open':''}">
       <div class="tbhead"><strong>${c.length} teams level on ${esc(TIEBREAKER_LABELS[first]||first)}</strong> <span class="muted">(${start===end?ordinal(start):ordinal(start)+' to '+ordinal(end)}${first==='points'?', '+pts+' pts':''})</span>${unresolved?'<span class="pill tbwarn">needs a decision</span>':'<span class="pill tbok">settled</span>'}</div>
       <div class="muted" style="font-size:11.5px;margin-bottom:4px;">${c.map(r=>teamBadgeHtml(r.team.id)+esc(r.team.name)).join(' \u00b7 ')}</div>
+      ${tieStatsTable(c, made, start)}
       ${steps.join('')}
+      ${c.slice(0,-1).map((r,i)=>tieCompareHtml(B, r, c[i+1], ids)).join('')}
       <div class="tbpos2"><span class="muted">Final order:</span> ${c.map((r,i)=>`${start+i}. ${esc(r.team.name)}${tiebreakMark(r.team.id)}`).join('  \u2192  ')}</div>
     </div>`;
   }).join('') : '<div class="muted">No ties right now \u2014 every team is separated by '+esc(TIEBREAKER_LABELS[first]||first)+'.</div>';
   return `<div class="card"><h4>${esc(title)}</h4>${body}</div>`;
 }
 function renderTiebreakerTab(){
+  syncCustomLabels();
   const t=App.current, s=t.settings;
   const order=s.tiebreakers.map((k,i)=>`<span class="pill"><b>${i+1}</b> ${esc(TIEBREAKER_LABELS[k]||k)}</span>`).join(' ');
   let cards='';
@@ -4651,7 +5167,7 @@ function renderStandings(){
       ${renderStandingsBody()}
     </div>`;
   }
-  const scopes = [['league','League'],...(s.useConferences?[['conference','Conference']]:[]),['division','Division'],['wildcard','Wildcard race']];
+  const scopes = [['league','League'],...(s.useConferences?[['conference','Conference']]:[]),...(s.noDivisions?[]:[['division','Division']]),['wildcard','Wildcard race']];
   return `
   <div class="col">
     ${standingsTabsHtml()}
@@ -4663,7 +5179,59 @@ function renderStandings(){
     ${renderStandingsBody()}
   </div>`;
 }
-const TIEBREAKER_COLUMN_MAP = {points:'pts', pointDiff:'diff', pointsFor:'pf', pointsAgainst:'pa', winPct:'pct', wins:'w', divisionRecord:'divRecord'};
+const EXTRA_STATS={ppg:'P/G',gfpg:'GF/G',gapg:'GA/G',hgf:'Home GF',hga:'Home GA',agf:'Away GF',aga:'Away GA',regw:'RW',regl:'RL',ptsW:'Pts from W',ptsT:'Pts from T',ptsL:'Pts from L',sov:'SOV',sol:'SOL',l5:'Last 5',form:'Form'};
+const BASE_STATS={pts:'Pts',compact:'Rec',gp:'GP',w:'W',l:'L',t:'T',otw:'OTW',otl:'OTL',pkw:'PKW',pkl:'PKL',pf:'PF',pa:'PA',diff:'Diff',pct:'Pct',divRecord:'Div',homeRec:'Home',awayRec:'Away',streak:'Strk',gb:'GB'};
+function allStats(){ const o=Object.assign({},BASE_STATS,EXTRA_STATS); customList().forEach(c=>o[c.id]=esc(c.name)); return o; }
+function shownStats(){
+  const s=App.current.settings, c=s.standingsColumns, all=allStats();
+  let keys=Object.keys(all).filter(k=>k.startsWith('cust_')||c[k]||k==='pts'||k==='gp'||k==='compact'||k==='gb');
+  const o=s.standingsOrder||[]; const at=k=>o.includes(k)?o.indexOf(k):1000;
+  keys.sort((a,b)=>at(a)-at(b));
+  return keys.map(k=>[k,all[k]]);
+}
+function standingsColDefs(){
+  const s=App.current.settings;
+  if(s.standingsAutoSort) return orderColumnsByTiebreakers(shownStats());
+  const d=shownStats();
+  if(!s.standingsOrder){ const x=orderColumnsByTiebreakers(d); recordFirst(x); return x; }
+  return d;
+}
+function moveStat(i,dir){
+  const s=App.current.settings, keys=standingsColDefs().map(c=>c[0]), j=i+dir;
+  if(j<0||j>=keys.length) return;
+  [keys[i],keys[j]]=[keys[j],keys[i]];
+  s.standingsOrder=keys; s.standingsAutoSort=false; scheduleSave(); renderTab();
+}
+function addExtraStats(rows){
+  syncCustomLabels();
+  rows.forEach(r=>customList().forEach(c=>r[c.id]=customValue(c.id,r.team.id)));
+  const t=App.current, sc=t.settings.scoring, reg=t.games.filter(isRegularSeasonGame), memo={};
+  const pct=id=>id in memo?memo[id]:(memo[id]=computeRecord(id,reg).pct);
+  rows.forEach(r=>{
+    const id=r.team.id; let hgf=0,hga=0,agf=0,aga=0; const beat=[], lost=[];
+    reg.forEach(g=>{
+      if(g.homeScore==null||g.awayScore==null||(g.home!==id&&g.away!==id)) return;
+      const home=g.home===id, my=home?g.homeScore:g.awayScore, op=home?g.awayScore:g.homeScore;
+      if(home){ hgf+=my; hga+=op; } else { agf+=my; aga+=op; }
+      if(my>op) beat.push(home?g.away:g.home); else if(my<op) lost.push(home?g.away:g.home);
+    });
+    const avg=a=>a.length?a.reduce((n,x)=>n+pct(x),0)/a.length:0, per=v=>r.gp?v/r.gp:0;
+    const last=r.results.slice(-5), n=v=>last.filter(x=>x===v).length;
+    Object.assign(r,{hgf,hga,agf,aga,sov:avg(beat),sol:avg(lost),ppg:per(r.points),gfpg:per(r.pf),gapg:per(r.pa),
+      regw:r.w-r.otw-r.pkw, regl:r.l-r.otl-r.pkl,
+      ptsW:(r.w-r.otw-r.pkw)*sc.win+r.otw*sc.otWin+r.pkw*sc.pkWin, ptsT:r.t*sc.tie,
+      ptsL:(r.l-r.otl-r.pkl)*sc.loss+r.otl*sc.otLoss+r.pkl*sc.pkLoss,
+      l5:n('W')+n('T')/2, form:n('W')+n('T')/2});
+  });
+}
+function extraCell(k,r){
+  if(k==='form') return r.results.slice(-5).map(x=>`<span class="form-pip f${x==='T'?'D':x}">${x==='T'?'D':x}</span>`).join('')||'-';
+  if(k==='l5'){ const a=r.results.slice(-5), n=v=>a.filter(x=>x===v).length; return `${n('W')}-${n('L')}-${n('T')}`; }
+  if(k==='sov'||k==='sol') return r[k].toFixed(3);
+  if(k==='ppg'||k==='gfpg'||k==='gapg') return r[k].toFixed(2);
+  return r[k];
+}
+const TIEBREAKER_COLUMN_MAP = {soWins:'pkw', regLosses:'regl', ppg:'ppg', gfpg:'gfpg', gapg:'gapg', ptsFromWins:'ptsW', ptsFromTies:'ptsT', ptsFromLosses:'ptsL', strengthOfVictory:'sov', points:'pts', pointDiff:'diff', pointsFor:'pf', pointsAgainst:'pa', winPct:'pct', wins:'w', divisionRecord:'divRecord'};
 function orderColumnsByTiebreakers(colDefs){
   const tb = App.current.settings.tiebreakers;
   const priority = {};
@@ -4675,14 +5243,26 @@ function orderColumnsByTiebreakers(colDefs){
     return x.i-y.i;
   }).map(x=>x.c);
 }
+function standingsName(tm){
+  const mode=App.current.settings.standingsNames||'full';
+  if(mode==='logo') return '';
+  if(mode==='short'){
+    const w=String(tm.name).trim().split(/\s+/);
+    const ab=tm.abbr||(w.length>1?w.map(x=>x[0]).join('')+w[w.length-1].slice(1):w[0]).slice(0,3).toUpperCase();
+    return `<span title="${esc(tm.name)}">${esc(ab)}</span>`;
+  }
+  return `<span class="tn" title="${esc(tm.name)}">${esc(tm.name)}</span>`;
+}
 function renderStandingsBody(){
+  const mode=App.current.settings.standingsNames||'full';
+  const opts=[['full','Full names'],['short','Short names'],['logo','Badge only']].map(([v,l])=>`<option value="${v}" ${mode===v?'selected':''}>${l}</option>`).join('');
+  return `<div class="col ${App.stFull?'st-full':''}"><div class="row st-tools"><select onchange="App.current.settings.standingsNames=this.value;scheduleSave();renderTab();">${opts}</select><button class="btn" onclick="App.stFull=!App.stFull;renderTab();">${App.stFull?'\u2715 Exit full screen':'\u26f6 Full screen'}</button></div>${renderStandingsInner()}</div>`;
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&App.stFull&&!document.getElementById('modalOverlay')){ App.stFull=false; renderTab(); } });
+function renderStandingsInner(){
   const t=App.current, s=t.settings;
   const cols = s.standingsColumns;
-  const colDefs = orderColumnsByTiebreakers([
-    ['pts','Pts'],['compact','Rec'],['gp','GP'],['w','W'],['l','L'],['t','T'],['otw','OTW'],['otl','OTL'],['pkw','PKW'],['pkl','PKL'],
-    ['pf','PF'],['pa','PA'],['diff','Diff'],['pct','Pct'],['divRecord','Div'],['homeRec','Home'],['awayRec','Away'],['streak','Strk'],['gb','GB']
-  ].filter(([k])=>cols[k]||k==='gb'||k==='pts'||k==='gp'||k==='compact'));
-  recordFirst(colDefs);   // record always leads the stat columns
+  const colDefs = standingsColDefs();
   function divisionRecordText(teamId){
     const tm=t.teams.find(x=>x.id===teamId);
     if(!tm) return '-';
@@ -4696,6 +5276,7 @@ function renderStandingsBody(){
 
   function tableFor(teams, title, cutoffCount, tierDivisionName){
     const baseRows = standingsRows(teams, t.games, false, s.subPlayoffs.countsAsRegularSeason);
+    addExtraStats(baseRows);
     let rows = baseRows.slice();
     const naturalOrder = !App.standingsSort.key;
     if(App.standingsSort.key){
@@ -4727,7 +5308,7 @@ function renderStandingsBody(){
       tierIdx = s.divisionNames.indexOf(tierDivisionName);
       numMoving = s.relegation.numMoving||0;
     }
-    return `<div class="card" style="overflow-x:auto;">
+    return `<div class="card st-card">
       <h4>${title}</h4>
       <table>
         <thead><tr><th class="team-cell">Team</th>${colDefs.map(([k,l])=>thLabel(k,l)).join('')}</tr></thead>
@@ -4755,7 +5336,7 @@ function renderStandingsBody(){
             const gb = gbOf(r, baseRows);
             const cutoffRow = showCutoff && idx===cutoffCount ? `<tr class="cutoff-row"><td colspan="${colDefs.length+1}" style="padding:0;border-bottom:2px dashed var(--accent2);"></td></tr>` : '';
             return `${cutoffRow}<tr>
-              <td class="team-cell" style="cursor:pointer;" onclick="openTeamModal('${r.team.id}')">${i+1}. ${teamBadgeHtml(r.team.id)}${esc(r.team.name)}${letters}${tiebreakMark(r.team.id)}</td>
+              <td class="team-cell" style="cursor:pointer;" onclick="openTeamModal('${r.team.id}')">${i+1}. ${teamBadgeHtml(r.team.id)}${standingsName(r.team)}${letters}${tiebreakMark(r.team.id)}</td>
               ${colDefs.map(([k])=>{
                 if(k==='pts') return `<td><strong>${r.points}</strong></td>`;
                 if(k==='gp') return `<td>${r.gp}</td>`;
@@ -4767,7 +5348,7 @@ function renderStandingsBody(){
                 if(k==='divRecord') return `<td>${divisionRecordText(r.team.id)}</td>`;
                 if(k==='homeRec') return `<td>${formatRecord(computeRecord(r.team.id, t.games.filter(g=>isRegularSeasonGame(g) && g.home===r.team.id)))}</td>`;
                 if(k==='awayRec') return `<td>${formatRecord(computeRecord(r.team.id, t.games.filter(g=>isRegularSeasonGame(g) && g.away===r.team.id)))}</td>`;
-                return `<td>${r[k]}</td>`;
+                return `<td>${k in EXTRA_STATS?extraCell(k,r):r[k]}</td>`;
               }).join('')}
             </tr>`;
           }).join('') || `<tr><td colspan="${colDefs.length+1}" class="muted">No teams</td></tr>`}
@@ -4919,7 +5500,7 @@ function computeOddsData(){
   const wantMade = s.playoffs.enabled && oc.playoff, wantBye = s.playoffs.enabled && oc.bye;
   const wantDiv = !!oc.division, wantConf = s.useConferences && oc.conference, wantLeague = !!oc.league;
   const anySim = wantMade || wantBye || wantDiv || wantConf || wantLeague;
-  const sims = adaptiveSims(300);
+  const sims = adaptiveSims(600);
   const madeCount={}, divCount={}, confCount={}, leagueCount={}, byeCount={};
   t.teams.forEach(tm=>{ madeCount[tm.id]=0; divCount[tm.id]=0; confCount[tm.id]=0; leagueCount[tm.id]=0; byeCount[tm.id]=0; });
   if(anySim){
@@ -5007,6 +5588,151 @@ function oddsManualCard(){
 function oddsLoadingCard(){
   return `<div class="card"><div class="muted">Calculating odds\u2026</div></div>`;
 }
+function simMadePct(sims){
+  const t=App.current, s=t.settings, count={}; t.teams.forEach(x=>count[x.id]=0);
+  App._simTiebreakMode=true;
+  const realRandom=Math.random; let seed=12345;
+  Math.random=()=>{ seed=(Math.imul(seed,1664525)+1013904223)>>>0; return seed/4294967296; };
+  try{
+    for(let i=0;i<sims;i++){
+      seed=(12345+i*7919)>>>0;
+      const games=simClone(t.games);
+      games.forEach(g=>{ if(g.homeScore!=null||g.isPlayoff||g.isTiebreakerGame) return; const r=computeRandomScore(g,s); g.homeScore=r.h; g.awayScore=r.a; g.ot=r.ot; g.pk=r.pk; });
+      computeMadeSet(standingsRows(t.teams,games,false), games).forEach(id=>count[id]++);
+    }
+  } finally { App._simTiebreakMode=false; Math.random=realRandom; }
+  t.teams.forEach(x=>count[x.id]=100*count[x.id]/sims);
+  return count;
+}
+const CAL_SLIDERS=[['calGood','How good are good teams',500,1000],['calBad','How bad are bad teams (lower is worse)',1,500],['calSens','Skill sensitivity (low = luck)',1,100],['calBlow','How lopsided mismatches get',0,100],['calHome','Home win chance %',35,75],['calMin','Lowest playoff % any team can have',0,40],['calMax','Highest playoff % any team can have',60,100]];
+function calValues(){
+  const t=App.current, r=t.settings.randomize, sk=t.teams.map(x=>x.skillLevel??500).sort((a,b)=>b-a), q=Math.max(1,Math.round(sk.length/4));
+  const avg=a=>Math.round(a.reduce((n,x)=>n+x,0)/(a.length||1));
+  return {calGood:clamp(avg(sk.slice(0,q)),500,1000), calBad:clamp(avg(sk.slice(-q)),1,500), calSens:r.skillInfluence??50, calBlow:r.skillBlowoutStrength??70, calHome:r.homeWinPct??50, calMin:r.calMin??0, calMax:r.calMax??100};
+}
+function calSet(id,v){ const el=document.getElementById(id); if(el){ el.value=v; el.nextElementSibling.textContent=el.value; } }
+function calGet(id){ return +document.getElementById(id).value; }
+function calSnapshot(){
+  const t=App.current, r=t.settings.randomize;
+  return {skill:Object.fromEntries(t.teams.map(x=>[x.id,x.skillLevel??500])), inf:r.skillInfluence, use:r.useSkillLevels, blow:r.skillBlowoutStrength, home:r.homeWinPct};
+}
+function calRestore(u){
+  App.current.teams.forEach(x=>{ if(u.skill[x.id]!=null) x.skillLevel=u.skill[x.id]; });
+  Object.assign(App.current.settings.randomize,{skillInfluence:u.inf,useSkillLevels:u.use,skillBlowoutStrength:u.blow,homeWinPct:u.home});
+}
+function calApplyGame(){
+  const r=App.current.settings.randomize;
+  r.useSkillLevels=true; r.skillInfluence=calGet('calSens'); r.skillBlowoutStrength=calGet('calBlow'); r.homeWinPct=calGet('calHome');
+}
+// Spaces teams (except the ones listed) evenly from the good level down to the bad level, in current order
+function calSpread(skip){
+  const t=App.current, reg=t.games.filter(isRegularSeasonGame), good=calGet('calGood'), bad=calGet('calBad');
+  const list=t.teams.filter(x=>!skip.includes(x.id)).map(x=>({x, k:(x.skillLevel??500)+computeRecord(x.id,reg).pct*200})).sort((a,b)=>b.k-a.k);
+  list.forEach((o,i)=>o.x.skillLevel=Math.round(good-(good-bad)*(list.length>1?i/(list.length-1):0.5)));
+}
+function openCalibration(){
+  const t=App.current;
+  if(!t.settings.playoffs.enabled){ showToast('Turn on playoffs first'); return; }
+  const v=calValues(), odds=(App.oddsCache&&App.oddsCache.oddsRows)||[];
+  openModal(`<div class="modal-head"><strong>Team strength &amp; odds calibration</strong><button class="btn small" style="margin-left:auto;" onclick="closeModal()">\u2715 Close</button></div>
+  <div class="modal-body" id="calBody"><div id="calStatus" style="margin-bottom:8px;"></div>${t.settings.relegation.enabled?'<p class="muted">Promotion/relegation leagues show different odds columns, so these targets may not match them.</p>':''}${CAL_SLIDERS.map(([id,label,min,max])=>`<label style="margin-top:6px;">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" value="${v[id]}" style="width:85%;" oninput="this.nextElementSibling.textContent=this.value"> <span>${v[id]}</span>`).join('')}
+  <div><button class="btn small" onclick="applyStrengthSliders()">Apply sliders to all teams</button></div>
+  <p class="muted">Or enter target playoff % for any teams and tap Calibrate.</p>
+  <label>Bulk add percentages: one per line, "Team Name - 75"</label><textarea id="calBulk" rows="4" style="width:100%;" placeholder="Hawks - 90\nEagles - 15"></textarea><div class="muted">Then tap Calibrate at the bottom.</div>
+  ${t.teams.map(x=>{ const o=odds.find(r=>r.teamId===x.id); return `<label class="row" style="gap:6px;margin-top:6px;"><span style="flex:1;">${esc(x.name)} <span class="muted">skill ${x.skillLevel??500}${o&&o.pct!=null?' \u00b7 now '+o.pct+'%':''}</span></span><input type="number" min="0" max="100" data-cal="${x.id}" style="width:70px;" placeholder="%"></label>`; }).join('')}</div>
+  <div class="modal-foot">${App._calUndo?'<button class="btn warn" onclick="undoCalibration()">Undo last</button>':''}<button class="btn primary" id="calGo" onclick="runCalibration()">Calibrate</button></div>`);
+}
+// Copies "Team Name - 75" lines into the target boxes; returns false if any line can't be read
+function fillCalTargets(){
+  const box=document.getElementById('calBulk'); if(!box) return true;
+  const bad=[]; let done=0;
+  box.value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(line=>{
+    const p=dashParts(line,1), tm=p&&teamByName(p[0]), v=p?p[1].replace(/\s*%$/,''):'';
+    const el=tm&&document.querySelector(`[data-cal="${tm.id}"]`);
+    if(!el||!/^\d+(\.\d+)?$/.test(v)||+v>100){ bad.push(line); return; }
+    el.value=v; done++;
+  });
+  box.value=bad.join('\n');
+  if(bad.length) showToast(`Filled ${done}. ${bad.length} line(s) not recognized are left in the box.`);
+  else if(done) showToast(`Filled ${done} percentages`);
+  return !bad.length;
+}
+function applyStrengthSliders(){
+  App._calUndo=calSnapshot(); calApplyGame(); calSpread([]);
+  App.oddsCache=null; scheduleSave(); renderTab(); closeModal(); showToast('Team strengths updated');
+}
+function undoCalibration(){
+  if(!App._calUndo) return;
+  calRestore(App._calUndo); App._calUndo=null; App.oddsCache=null; scheduleSave(); closeModal(); renderTab(); showToast('Previous settings restored');
+}
+function runCalibration(){
+  const t=App.current, targets={};
+  if(!t.games.some(g=>isRegularSeasonGame(g)&&g.homeScore==null)){ showToast('No games left to play, so odds are already decided'); return; }
+  if(!fillCalTargets()) return;
+  document.querySelectorAll('[data-cal]').forEach(el=>{ if(el.value!=='') targets[el.dataset.cal]=clamp(+el.value,0,100); });
+  const ids=Object.keys(targets);
+  const min=calGet('calMin'), max=calGet('calMax');
+  if(!ids.length && min<=0 && max>=100){ showToast('Enter a target %, or move the lowest or highest % slider'); return; }
+  t.settings.randomize.calMin=min; t.settings.randomize.calMax=max;
+  const startPct=simMadePct(Math.max(120,adaptiveSims(400)));
+  const before=calSnapshot(); App._calUndo=before;
+  calApplyGame(); calSpread(ids);
+  document.getElementById('calGo').disabled=true;
+  document.getElementById('modalOverlay').onclick=null;   // a stray tap must not cancel the run
+  document.getElementById('calStatus').innerHTML='<strong>Calibrating\u2026 keep this window open.</strong>';
+  document.getElementById('calBody').scrollTop=0;
+  const sims=Math.max(120,adaptiveSims(400)), began=Date.now(), stepSize={}, lastSign={};
+  ids.forEach(id=>stepSize[id]=160);
+  let n=0, best=null;
+  const snap=()=>({skill:calSnapshot().skill, sens:t.settings.randomize.skillInfluence, good:calGet('calGood'), bad:calGet('calBad')});
+  const step=()=>{
+    const status=document.getElementById('calStatus');
+    if(!status){ calRestore(before); App.oddsCache=null; renderTab(); showToast('Calibration cancelled, nothing changed'); return; }   // closed part-way
+    const pct=simMadePct(sims);
+    // teams without a target only move if they fall outside the lowest/highest limits
+    const goal={}; t.teams.forEach(x=>{ if(x.id in targets) goal[x.id]=targets[x.id]; else if(pct[x.id]<min) goal[x.id]=min+1; else if(pct[x.id]>max) goal[x.id]=max-1; });
+    const move=Object.keys(goal);
+    const miss=t.teams.map(x=>x.id in targets ? Math.abs(targets[x.id]-pct[x.id]) : Math.max(0,min-pct[x.id],pct[x.id]-max));
+    const err=Math.max(...miss), score=err+miss.reduce((a,b)=>a+b,0)/miss.length;
+    if(!best||score<best.score) best={score,err,state:Object.assign(snap(),{pct})};
+    if(++n<40 && err>2 && Date.now()-began<30000){
+      let stuck=false;
+      move.forEach(id=>{
+        if(!stepSize[id]) stepSize[id]=120;
+        const d=goal[id]-pct[id], tm=teamById(id), cur=tm.skillLevel??500, sign=Math.sign(d);
+        if(Math.abs(d)<=1) return;
+        if(lastSign[id]) stepSize[id]=sign===lastSign[id]?Math.min(250,stepSize[id]*1.15):stepSize[id]*0.55;
+        lastSign[id]=sign;
+        if((sign>0&&cur>=1000)||(sign<0&&cur<=1)) stuck=true;
+        tm.skillLevel=clamp(Math.round(cur+sign*Math.max(4,stepSize[id]*Math.min(1,Math.abs(d)/15))),1,1000);
+      });
+      // a team at the slider limit needs skill to matter more
+      if(stuck){ const r=t.settings.randomize; r.skillInfluence=Math.min(100,(r.skillInfluence??50)+10); calSet('calSens',r.skillInfluence); }
+      // widen the good and bad levels to fit the targets, then re-space the other teams
+      if(ids.length&&min<=0&&max>=100&&(n===6||n===12)){
+        const avg=list=>Math.round(list.reduce((a,id)=>a+teamById(id).skillLevel,0)/list.length);
+        const hi=ids.filter(id=>targets[id]>=75), lo=ids.filter(id=>targets[id]<=25);
+        if(hi.length) calSet('calGood',Math.max(calGet('calGood'),avg(hi)));
+        if(lo.length) calSet('calBad',Math.min(calGet('calBad'),avg(lo)));
+        calSpread(ids);
+      }
+      status.textContent=`Calibrating\u2026 round ${n}, biggest miss ${Math.round(err)} points`;
+      setTimeout(step,20); return;
+    }
+    const b=best.state;
+    t.teams.forEach(x=>x.skillLevel=b.skill[x.id]); t.settings.randomize.skillInfluence=b.sens;
+    calSet('calSens',b.sens); calSet('calGood',b.good); calSet('calBad',b.bad);
+    scheduleSave(); App.oddsCache=computeOddsData(); renderTab();
+    const now=App.oddsCache.oddsRows||[];
+    const got=id=>{ const o=now.find(q=>q.teamId===id); return o&&o.pct!=null?o.pct:Math.round(best.state.pct[id]); };
+    status.innerHTML='<strong>Done. Odds are updated.</strong>'+(best.err>5?'<div>Some targets can\u2019t be reached with the games left or the number of playoff spots.</div>':'')
+      +'<table><thead><tr><th>Team</th><th>Before</th><th>Target</th><th>Now</th></tr></thead><tbody>'
+      +t.teams.slice().sort((x,y)=>(y.id in targets)-(x.id in targets)||got(y.id)-got(x.id)).map(x=>`<tr><td>${esc(x.name)}</td><td>${Math.round(startPct[x.id])}%</td><td>${x.id in targets?targets[x.id]+'%':'\u2013'}</td><td><strong>${got(x.id)}%</strong></td></tr>`).join('')+'</tbody></table>';
+    document.getElementById('calBody').scrollTop=0;
+    document.getElementById('calGo').disabled=false;
+  };
+  setTimeout(step,20);
+}
 function calcOddsNow(){
   const btn=document.querySelector('#content .btn.primary');
   if(btn){ btn.disabled=true; btn.textContent='Calculating\u2026'; }
@@ -5076,6 +5802,9 @@ function renderRelegationOdds(){
 }
 
 function renderOdds(){
+  return `<div class="row"><button class="btn" onclick="openCalibration()">\ud83c\udfaf Team strength &amp; odds calibration</button></div>`+renderOddsInner();
+}
+function renderOddsInner(){
   const t=App.current, s=t.settings, P=App.prefs.perf, oc=P.oddsCols;
   if(s.relegation.enabled) return renderRelegationOdds();
   if(!P.oddsTab) return oddsOffCard();
@@ -5530,11 +6259,37 @@ function filteredPlayoffGames(){
 }
 function selectAllPlayoffGames(){ filteredPlayoffGames().forEach(g=>App.selectedGames.add(g.id)); renderTab(); }
 
+function winName(g,id){
+  const won=id===g.home?g.homeScore>g.awayScore:g.awayScore>g.homeScore;
+  return won?`<strong style="color:var(--accent2);">${esc(teamName(id))}</strong>`:`<span style="opacity:.65;">${esc(teamName(id))}</span>`;
+}
+const SEED_EXTRA={ppg:'Points per game', wins:'Most wins', diff:'Best point differential', skill:'Skill rating (ranking-style seeding)', random:'Random draw'};
+const FORMATS={
+  table:['League table: top 8 (European style)',{basis:'league',teamsCount:8,seedingBy:'league',mergeBracket:false}],
+  top16:['League table: top 16',{basis:'league',teamsCount:16,seedingBy:'league',mergeBracket:false}],
+  nfl:['Division winners + 3 wild cards per conference (NFL)',{basis:'division',perGroupCount:1,wildcardCount:3,wildcardScope:'conference',seedingBy:'division',mergeBracket:true}],
+  mlb:['Division winners + 3 wild cards per conference (MLB)',{basis:'division',perGroupCount:1,wildcardCount:3,wildcardScope:'conference',seedingBy:'division',mergeBracket:true}],
+  nhl:['Top 3 per division + 2 wild cards (NHL)',{basis:'division',perGroupCount:3,wildcardCount:2,wildcardScope:'conference',seedingBy:'division',mergeBracket:true}],
+  nba:['Top 8 per conference (NBA)',{basis:'conference',perGroupCount:8,wildcardCount:0,wildcardScope:'group',seedingBy:'conference',mergeBracket:true}],
+  groups:['Group stage: top 2 of each division',{basis:'division',perGroupCount:2,wildcardCount:0,wildcardScope:'group',seedingBy:'division',mergeBracket:false}]
+};
+function applyFormat(key){
+  const s=App.current.settings, f=FORMATS[key]; if(!f) return;
+  if(f[1].basis==='conference'&&!s.useConferences){ showToast('Turn on conferences to use this format'); renderTab(); return; }
+  if(f[1].basis==='division'&&(s.noDivisions||(f[1].wildcardScope==='conference'&&!s.useConferences))){ showToast('This format needs divisions and conferences as described'); renderTab(); return; }
+  Object.assign(s.playoffs, f[1], {enabled:true}); scheduleSave(); renderTab(); showToast('Playoff format applied');
+}
 function rankedQualified(teams, seedingBy){
   const t=App.current, s=t.settings;
   if(!teams.length) return teams;
   const overallRows = standingsRows(t.teams, t.games, false);
   const overallOrder = {}; overallRows.forEach((r,i)=>overallOrder[r.team.id]=i);
+  if(seedingBy in SEED_EXTRA){
+    const row={}; overallRows.forEach(r=>row[r.team.id]=r);
+    const draw={}; if(seedingBy==='random') teams.forEach(x=>{ let h=0; for(const c of x.id+t.games.length) h=(h*31+c.charCodeAt(0))>>>0; draw[x.id]=h; });
+    const val=x=>{ const r=row[x.id]; return seedingBy==='ppg'?r.points/(r.gp||1) : seedingBy==='wins'?r.w : seedingBy==='diff'?r.diff : seedingBy==='skill'?(x.skillLevel??500) : draw[x.id]; };
+    return teams.slice().sort((a,b)=>val(b)-val(a)||overallOrder[a.id]-overallOrder[b.id]);
+  }
   if(seedingBy==='division'){
     const byDiv={};
     s.divisionNames.forEach(d=> byDiv[d] = standingsRows(t.teams.filter(x=>x.division===d), t.games, false));
@@ -6302,7 +7057,7 @@ function renderSeriesCard(sObj){
         const aIsHome = gm.home===sObj.teamA;
         scoreA = aIsHome?gm.homeScore:gm.awayScore;
         scoreB = aIsHome?gm.awayScore:gm.homeScore;
-        if(gm.ot) otPkNote='OT';
+        if(gm.ot) otPkNote=otLabel(gm);
         if(gm.pk) otPkNote = otPkNote? otPkNote+' \u00b7 PK' : 'PK';
       }
     } else {
@@ -6336,7 +7091,7 @@ function openSeriesModal(seriesId){
         <div class="row card" style="padding:8px;">
           <span class="muted" style="width:60px;">Game ${g.gameNum}</span>
           <span style="flex:1;">${esc(teamName(g.away))} @ ${esc(teamName(g.home))}</span>
-          <span>${g.homeScore!=null?g.awayScore+' - '+g.homeScore+(g.ot?' OT':'')+(g.pk?' PK':''):'Not played'}</span>
+          <span>${g.homeScore!=null?g.awayScore+' - '+g.homeScore+(g.ot?' '+otLabel(g):'')+(g.pk?' PK':''):'Not played'}</span>
           ${seriesScorePill(g)}
           <button class="btn small" onclick="closeModal();openGameModal('${g.id}')">Open</button>
         </div>`).join('') : '<div class="muted">Games are not generated until both teams are known.</div>'}
@@ -6456,7 +7211,7 @@ function showVictoryScreen(teamId){
         const aIsHome = gm.home===sObj.teamA;
         const aScore=aIsHome?gm.homeScore:gm.awayScore, bScore=aIsHome?gm.awayScore:gm.homeScore;
         const myScore = sObj.teamA===teamId?aScore:bScore, oppScore = sObj.teamA===teamId?bScore:aScore;
-        scoreLabel = `${myScore}-${oppScore}${gm.ot?' OT':''}${gm.pk?' PK':''}`;
+        scoreLabel = `${myScore}-${oppScore}${gm.ot?' '+otLabel(gm):''}${gm.pk?' PK':''}`;
       } else {
         scoreLabel = `${myWins}-${oppWins}`;
       }
@@ -6858,6 +7613,25 @@ function setLegacyEnabled(checked){
   t.legacy.enabled = checked;
   scheduleSave(); renderTab();
 }
+function deleteLegacySeason(number){
+  confirmAction('Delete season '+number+' from Legacy? Its titles and records come off the all-time totals. This cannot be undone.', ()=>{
+    const L=App.current.legacy, season=L.seasons.find(x=>x.number===number); if(!season) return;
+    const career=L.teamCareer, drop=(id,key,n=1)=>{ if(career[id]) career[id][key]=Math.max(0,(career[id][key]||0)-n); };
+    (season.standings||[]).forEach((r,i)=>{
+      const rec=(season.records&&season.records[r.teamId])||r;
+      drop(r.teamId,'seasons'); drop(r.teamId,'placementSum',i+1);
+      ['w','l','t','pf','pa'].forEach(k=>drop(r.teamId,k,rec[k]||0));
+    });
+    if(season.champion) drop(season.champion.teamId,'championships');
+    (season.tierChampions||[]).forEach(x=>drop(x.teamId,'championships'));
+    if(season.runnerUp) drop(season.runnerUp.teamId,'runnerUps');
+    (season.semifinalists||[]).forEach(x=>drop(x.teamId,'semifinalists'));
+    (season.participants||[]).forEach(x=>drop(x.teamId,'playoffAppearances'));
+    L.seasons=L.seasons.filter(x=>x!==season);
+    Object.keys(career).forEach(id=>{ if(!career[id].seasons&&!teamById(id)) delete career[id]; });
+    closeModal(); scheduleSave(); renderTab(); showToast('Season deleted');
+  });
+}
 function mergeTeamIntoCareer(teamId){
   const t=App.current;
   if(!t.legacy) t.legacy={enabled:false, seasons:[], teamCareer:{}};
@@ -6885,7 +7659,7 @@ function getSemifinalSeries(bracket, finalSeries){
 function recordSeasonInLegacy(movements){
   const t=App.current;
   if(!t.legacy) t.legacy={enabled:false, seasons:[], teamCareer:{}};
-  const seasonNum = t.legacy.seasons.length+1;
+  const seasonNum = Math.max(0,...t.legacy.seasons.map(x=>x.number||0))+1;
   const standingsSnap = standingsRows(t.teams, t.games, false, t.settings.subPlayoffs.countsAsRegularSeason).map(r=>({
     teamId:r.team.id, name:r.team.name, w:r.w,l:r.l,t:r.t,pf:r.pf,pa:r.pa,points:r.points,pct:r.pct
   }));
@@ -6949,6 +7723,7 @@ function recordSeasonInLegacy(movements){
   t.legacy.seasons.push({
     number: seasonNum, name: t.name, sport: t.sport, endedAt: Date.now(),
     standings: standingsSnap,
+    records: Object.fromEntries(idsThisSeason.map(id=>[id, computeRecord(id,t.games)])),
     champion: champTm ? {teamId:champId, name:champTm.name} : (champId?{teamId:champId,name:teamName(champId)}:null),
     runnerUp, semifinalists, participants, bracket: bracketSnap,
     tierChampions, movements: movements||[]
@@ -6964,7 +7739,7 @@ function startNewSeason(){
       const moves = {};
       s.divisionNames.forEach((tierName,tierIdx)=>{
         const pool = t.teams.filter(x=>x.division===tierName);
-        const rows = standingsRows(pool, t.games, false);
+        const rows = standingsRows(pool, t.games.filter(isRegularSeasonGame), false);
         const usePromoPlayoff = rp && rp.enabled && rp.promoTeams>0;
         const useRelegPlayoff = rp && rp.enabled && rp.relegTeams>0;
         if(tierIdx>0){
@@ -6997,7 +7772,9 @@ function startNewSeason(){
         }
       });
       recordSeasonInLegacy(movements);
-      t.teams.forEach(tm=>{ if(moves[tm.id]) tm.division = moves[tm.id]; });
+      // a moved team also takes the conference its new division belongs to
+      const home={}; t.teams.forEach(x=>{ if(!moves[x.id]) home[x.division]=x.conference; });
+      t.teams.forEach(tm=>{ if(moves[tm.id]){ tm.division=moves[tm.id]; if(home[tm.division]!==undefined) tm.conference=home[tm.division]; } });
     } else {
       recordSeasonInLegacy([]);
     }
@@ -7081,6 +7858,27 @@ function renderManualLegacySeasons(){
     </div>
   `).join('');
 }
+function legacyRecordsHtml(){
+  const t=App.current, seasons=t.legacy.seasons.filter(x=>x.standings&&x.standings.length);
+  if(!seasons.length) return '';
+  const rows=seasons.flatMap(x=>x.standings.map(r=>({...r, season:x.number, gp:r.w+r.l+r.t}))).filter(r=>r.gp);
+  const best=(title,val,show,low)=>{ const top=rows.slice().sort((a,b)=>low?val(a)-val(b):val(b)-val(a)).slice(0,3);
+    return top.length?`<div style="margin-top:8px;"><strong>${title}</strong>${top.map((r,i)=>`<div>${i+1}. ${esc(r.name)} <span class="muted">season ${r.season}</span> \u2014 ${show(r)}</div>`).join('')}</div>`:''; };
+  const titles={}, streak={}; let run=0, last=null, longest=null;
+  t.legacy.seasons.forEach(x=>{ const c=x.champion; if(!c){ run=0; last=null; return; } titles[c.name]=(titles[c.name]||0)+1; run=c.name===last?run+1:1; last=c.name; if(!longest||run>longest[1]) longest=[c.name,run]; });
+  const champs=t.legacy.seasons.filter(x=>x.champion).map(x=>`<div>Season ${x.number}: <strong>${esc(x.champion.name)}</strong>${x.runnerUp?` <span class="muted">over ${esc(x.runnerUp.name)}</span>`:''}</div>`).join('');
+  return `<div class="card"><h4>Record book</h4>
+    ${champs?`<details open><summary>Championship history</summary>${champs}<div style="margin-top:6px;">Most titles: ${Object.entries(titles).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([n,c])=>`${esc(n)} (${c})`).join(', ')}${longest&&longest[1]>1?`. Longest title run: ${esc(longest[0])}, ${longest[1]} in a row`:''}</div></details>`:''}
+    <details><summary>Single-season records</summary>
+    ${best('Best winning percentage',r=>(r.w+r.t/2)/r.gp,r=>((r.w+r.t/2)/r.gp).toFixed(3))}
+    ${best('Worst winning percentage',r=>(r.w+r.t/2)/r.gp,r=>((r.w+r.t/2)/r.gp).toFixed(3),true)}
+    ${best('Most points',r=>r.points||0,r=>r.points)}
+    ${best('Most wins',r=>r.w,r=>r.w)}
+    ${best('Highest scoring per game',r=>r.pf/r.gp,r=>(r.pf/r.gp).toFixed(2))}
+    ${best('Stingiest defense per game',r=>r.pa/r.gp,r=>(r.pa/r.gp).toFixed(2),true)}
+    ${best('Best differential',r=>r.pf-r.pa,r=>(r.pf-r.pa>0?'+':'')+(r.pf-r.pa))}
+    </details></div>`;
+}
 function renderLegacy(){
   const t=App.current;
   if(!t.legacy || !t.legacy.enabled) return `<div class="empty">Legacy mode is off \u2014 enable it in Settings to start tracking all-time history.</div>`;
@@ -7132,6 +7930,7 @@ function renderLegacy(){
       <div class="row" style="justify-content:space-between;align-items:center;">
         <strong>Season ${season.number} \u2014 ${esc(season.name)}</strong>
         <button class="btn small" onclick="openLegacySeasonModal(${season.number})">View standings${(season.movements&&season.movements.length)?' & movements':(season.bracket?' & bracket':'')}</button>
+        <button class="btn small danger" onclick="deleteLegacySeason(${season.number})">Delete season</button>
       </div>
       <div class="row" style="margin-top:6px;">
         ${season.champion?`<span class="pill">\ud83c\udfc6 ${esc(season.champion.name)}</span>`:(season.tierChampions?season.tierChampions.map(tc=>`<span class="pill">\ud83c\udfc6 ${esc(tc.tier)}: ${esc(tc.name)}</span>`).join(''):'<span class="pill muted">No champion recorded</span>')}
@@ -7143,6 +7942,7 @@ function renderLegacy(){
   `).join('') || `<div class="empty">No past seasons yet.</div>`;
 
   return `<div class="col">
+    ${legacyRecordsHtml()}
     <div class="row"><button class="btn warn" onclick="startNewSeason()">\ud83d\udd01 Archive current season & start a new one</button><button class="btn" onclick="openBulkLegacyModal()">\ud83d\udcdd Add a past season</button><button class="btn" onclick="openBulkWinnersModal()">🏆 Bulk add past winners</button></div>
     ${allTimeTable}
     ${renderChampionsRoll()}
@@ -7202,6 +8002,7 @@ function openLegacyTeamModal(teamId){
   openModal(`
     <div class="modal-head"><h3 style="margin:0;">${esc(career.name)} ${career.deleted?'<span class="pill">deleted</span>':''}</h3><button class="xbtn" onclick="closeModal()">\u2715</button></div>
     <div class="modal-body">
+      ${teamManageHtml(teamId, career.name)}
       <div class="row" style="margin:6px 0;">
         <div class="card" style="flex:1;text-align:center;"><div class="muted">Seasons</div><strong>${career.seasons}</strong></div>
         <div class="card" style="flex:1;text-align:center;"><div class="muted">\ud83c\udfc6 Titles</div><strong>${career.championships}</strong></div>
@@ -7303,6 +8104,78 @@ function fmtVal(metric,v){
   return String(Math.round(v*10)/10);
 }
 /* Season-to-date numbers after every week (cached until a score changes) */
+const MORE_TIME_METRICS={vsavg:'Points vs league average', sppg:'Standings points per game', losses:'Losses', ties:'Ties', last5:'Wins in last 5 games', above500:'Games above .500', homewins:'Home wins', awaywins:'Road wins', homeaway:'Home wins minus road wins', weekpf:'Scored that week', weekpa:'Allowed that week', poodds:'Playoff chance (%)'};
+function addMoreSeries(byTeam, weeks, played){
+  weeks.forEach((w,i)=>{
+    const ids=Object.keys(byTeam), mean=ids.reduce((n,id)=>n+byTeam[id].points[i],0)/(ids.length||1);
+    ids.forEach(id=>{
+      const m=byTeam[id], res=[]; let hw=0, aw=0, wpf=null, wpa=null;
+      played.filter(g=>g.week<=w&&(g.home===id||g.away===id)).sort((a,b)=>a.week-b.week).forEach(g=>{
+        const h=g.home===id, my=h?g.homeScore:g.awayScore, op=h?g.awayScore:g.homeScore;
+        res.push(my>op?1:my<op?-1:0); if(my>op){ h?hw++:aw++; }
+        if(g.week===w){ wpf=(wpf||0)+my; wpa=(wpa||0)+op; }
+      });
+      const n=v=>res.filter(x=>x===v).length, set=(k,v)=>(m[k]=m[k]||[]).push(v);
+      set('vsavg',Math.round((m.points[i]-mean)*100)/100); set('sppg',res.length?Math.round(100*m.points[i]/res.length)/100:null);
+      set('losses',n(-1)); set('ties',n(0)); set('last5',res.slice(-5).filter(x=>x===1).length); set('above500',n(1)-n(-1));
+      set('poodds', App.oddsHistory&&App.oddsHistory.key===oddsHistoryKey()&&App.oddsHistory.byTeam[id] ? App.oddsHistory.byTeam[id][i] : null);
+      set('homewins',hw); set('awaywins',aw); set('homeaway',hw-aw); set('weekpf',wpf); set('weekpa',wpa);
+    });
+  });
+}
+function oddsHistoryKey(){ return App.current.id+':'+App.current.games.filter(g=>g.homeScore!=null).map(g=>g.homeScore+'-'+g.awayScore).join(); }
+function buildOddsHistory(){
+  const t=App.current;
+  if(!t.settings.playoffs.enabled){ showToast('Turn on playoffs first'); return; }
+  const ser=weeklySeries(), weeks=ser.weeks, byTeam={}, key=oddsHistoryKey(), sims=Math.max(60,Math.round(adaptiveSims(300)/2));
+  t.teams.forEach(x=>byTeam[x.id]=[]);
+  let i=0;
+  const step=()=>{
+    const el=document.getElementById('oddsHistStatus'); if(!el) return;
+    if(i<weeks.length){
+      const real=t.games;
+      t.games=real.map(g=>g.isPlayoff||g.isTiebreakerGame||g.week<=weeks[i]?g:{...g, homeScore:null, awayScore:null, ot:false, pk:false});
+      try{ const pct=simMadePct(sims); t.teams.forEach(x=>byTeam[x.id].push(Math.round(pct[x.id]))); } finally { t.games=real; }
+      i++; el.textContent=`Calculating week ${i} of ${weeks.length}\u2026`; setTimeout(step,10); return;
+    }
+    App.oddsHistory={key, byTeam};
+    Object.keys(byTeam).forEach(id=>{ if(ser.byTeam[id]) ser.byTeam[id].poodds=byTeam[id]; });
+    renderTab();
+  };
+  step();
+}
+function oddsHistoryHtml(metric){
+  if(metric!=='poodds') return '';
+  const ready=App.oddsHistory&&App.oddsHistory.key===oddsHistoryKey();
+  return `<div style="margin-bottom:8px;"><button class="btn small" onclick="buildOddsHistory()">${ready?'Recalculate':'Calculate'} playoff chances</button> <span class="muted" id="oddsHistStatus">${ready?'Uses today\u2019s skill ratings.':'Not calculated yet.'}</span></div>`;
+}
+function setGraphGroup(btn){
+  App.statsSel.gTeams=App.current.teams.filter(x=>x[btn.dataset.kind]===btn.dataset.name).map(x=>x.id);
+  renderTab();
+}
+function graphGroupButtons(){
+  const t=App.current, s=t.settings;
+  return [['conference',s.useConferences?s.conferenceNames:[]],['division',s.divisionNames]].map(([kind,names])=>{
+    const used=(names||[]).filter(n=>n&&t.teams.some(x=>x[kind]===n));
+    return used.length>1?`<div class="row" style="gap:6px;margin-bottom:6px;"><span class="muted" style="font-size:11.5px;align-self:center;">${kind==='division'?'Division':'Conference'}:</span>${used.map(n=>`<button class="btn small" data-kind="${kind}" data-name="${esc(n)}" onclick="setGraphGroup(this)">${esc(n)}</button>`).join('')}</div>`:'';
+  }).join('');
+}
+function showPointDetails(id, i){
+  const ser=weeklySeries(), m=ser.byTeam[id], w=ser.weeks[i], el=document.getElementById('gInfoTime');
+  if(!m||!el) return;
+  const reg=App.current.games.filter(g=>!g.isPlayoff&&!g.isTiebreakerGame&&(g.home===id||g.away===id));
+  const done=reg.filter(g=>g.homeScore!=null&&g.week<=w);
+  const res=g=>{ const d=(g.home===id?1:-1)*(g.homeScore-g.awayScore); return d>0?'W':d<0?'L':'T'; };
+  const count=v=>done.filter(g=>res(g)===v).length, metric=App.statsSel.gMetric, all={...TIME_METRICS,...MORE_TIME_METRICS};
+  const here=reg.filter(g=>g.week===w);
+  const tied=graphTeamIds().filter(o=>o!==id&&ser.byTeam[o]&&ser.byTeam[o][metric][i]===m[metric][i]);
+  el.classList.remove('muted');
+  el.innerHTML=`<div class="card" style="margin-top:4px;"><strong>${teamBadgeHtml(id)}${esc(teamName(id))}, after week ${w}</strong>
+    <div>${all[metric]}: <strong>${m[metric][i]==null?'\u2013':fmtVal(metric,m[metric][i])}</strong>${tied.length?` <span class="muted">(same as ${tied.map(o=>esc(teamName(o))).join(', ')})</span>`:''}</div>
+    <div>${ordinal(m.place[i])} place \u00b7 ${m.points[i]} points \u00b7 record ${count('W')}-${count('L')}-${count('T')} \u00b7 scored ${m.pf[i]}, allowed ${m.pa[i]} (${m.diff[i]>0?'+':''}${m.diff[i]})</div>
+    <div>Last 5: ${done.sort((a,b)=>a.week-b.week).slice(-5).map(res).join(' ')||'\u2013'}</div>
+    ${here.length?here.map(g=>`<div style="cursor:pointer;text-decoration:underline;" onclick="openGameModal('${g.id}')">${esc(teamName(g.away))} ${g.awayScore??''} at ${esc(teamName(g.home))} ${g.homeScore??''}</div>`).join(''):'<div>Bye week</div>'}</div>`;
+}
 function weeklySeries(){
   const t=App.current, s=t.settings;
   if(App._wkSeries && App._wkSeries.version===App.dataVersion && App._wkSeries.scope===App.statsSel.placeScope) return App._wkSeries.data;
@@ -7325,6 +8198,7 @@ function weeklySeries(){
       m.ppg.push(gp? r.pf/gp : null); m.papg.push(gp? r.pa/gp : null); m.dpg.push(gp? r.diff/gp : null);
     });
   });
+  addMoreSeries(byTeam, weeks, played);
   const data={weeks, byTeam};
   App._wkSeries={version:App.dataVersion, scope:App.statsSel.placeScope, data};
   return data;
@@ -7355,7 +8229,7 @@ function lineChartSvg(o){
     g+=`<path d="${d}" fill="none" stroke="${se.color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
     se.values.forEach((v,i)=>{ if(v==null) return;
       const tip=`${se.name} \u2014 ${o.xTitle} ${o.xLabels[i]}: ${o.valFmt(v)}`;
-      g+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${o.xLabels.length>30?2.4:3.6}" fill="${se.color}" stroke-width="1" style="cursor:pointer;stroke:var(--panel)" onclick="chartInfo('${o.infoId}',this.getAttribute('data-t'))" data-t="${esc(tip)}"><title>${esc(tip)}</title></circle>`;
+      g+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${o.xLabels.length>30?2.4:3.6}" fill="${se.color}" stroke-width="1" style="cursor:pointer;stroke:var(--panel)" onclick="${o.onPoint?`${o.onPoint}('${se.id}',${i})`:`chartInfo('${o.infoId}',this.getAttribute('data-t'))`}" data-t="${esc(tip)}"><title>${esc(tip)}</title></circle>`;
     });
   });
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" role="img">${g}</svg>`;
@@ -7410,22 +8284,24 @@ function renderTimeGraph(){
   if(!ser.weeks.length) chart='<div class="empty">Nothing to graph yet \u2014 play some games first.</div>';
   else if(!ids.length) chart='<div class="empty">Pick at least one team above.</div>';
   else {
-    const series=ids.map((id,i)=>({name:teamName(id), color:graphColor(id,i), values:ser.byTeam[id]?ser.byTeam[id][metric]:[]}));
-    chart=lineChartSvg({xLabels:ser.weeks.map(String), xTitle:'Week', yTitle:TIME_METRICS[metric], series, invertY:metric==='place', zeroBase:['pf','pa','wins','points'].includes(metric), valFmt:v=>fmtVal(metric,v), yFmt:v=>fmtVal(metric,v), infoId:'gInfoTime'});
+    const series=ids.map((id,i)=>({id, name:teamName(id), color:graphColor(id,i), values:ser.byTeam[id]?ser.byTeam[id][metric]:[]}));
+    chart=lineChartSvg({xLabels:ser.weeks.map(String), xTitle:'Week', yTitle:TIME_METRICS[metric]||MORE_TIME_METRICS[metric], onPoint:'showPointDetails', series, invertY:metric==='place', zeroBase:['pf','pa','wins','points'].includes(metric), valFmt:v=>fmtVal(metric,v), yFmt:v=>fmtVal(metric,v), infoId:'gInfoTime'});
   }
   return `<div class="card">
     <h4>\ud83d\udcc8 How the season unfolded</h4>
     <div class="muted" style="font-size:11.5px;margin-bottom:8px;">Every week is on the bottom axis. Each line is a team, measured after that week's games (regular season, tiebreaker games excluded).</div>
     <div class="row" style="align-items:flex-end;gap:12px;">
       <div class="col" style="min-width:200px;"><label>Show on the vertical axis</label>
-        <select onchange="App.statsSel.gMetric=this.value;renderTab();">${Object.entries(TIME_METRICS).map(([k,l])=>`<option value="${k}" ${metric===k?'selected':''}>${l}</option>`).join('')}</select></div>
+        <select onchange="App.statsSel.gMetric=this.value;renderTab();">${Object.entries({...TIME_METRICS,...MORE_TIME_METRICS}).map(([k,l])=>`<option value="${k}" ${metric===k?'selected':''}>${l}</option>`).join('')}</select></div>
       ${metric==='place'?`<div class="col" style="min-width:180px;">${scopeSel}</div>`:''}
     </div>
     <div class="row" style="margin:10px 0 6px;"><span class="muted" style="font-size:11.5px;align-self:center;">Teams:</span>
       <button class="btn small" onclick="setGraphTeams('top')">Top 5</button><button class="btn small" onclick="setGraphTeams('bottom')">Bottom 5</button><button class="btn small" onclick="setGraphTeams('all')">All</button><button class="btn small" onclick="setGraphTeams('none')">None</button></div>
+    ${graphGroupButtons()}
+    ${oddsHistoryHtml(metric)}
     <div class="row" style="gap:6px;margin-bottom:10px;">${chips}</div>
     ${chart}
-    <div id="gInfoTime" class="muted" style="font-size:12px;min-height:18px;margin-top:6px;">Tap a point to see its exact value.</div>
+    <div id="gInfoTime" class="muted" style="font-size:12px;min-height:18px;margin-top:6px;">Tap a point for more about that team and week.</div>
   </div>`;
 }
 function scatterValue(teamId, metric, rows){
@@ -7488,26 +8364,88 @@ function recordsGamePool(){
     .sort((a,b)=> (a.isPlayoff?1:0)-(b.isPlayoff?1:0) || (a.week||a.gameNum||0)-(b.week||b.gameNum||0));
 }
 function gameLabel(g){ return g.isPlayoff ? `Playoffs${g.gameNum?' G'+g.gameNum:''}` : (g.week!=null?'Wk '+g.week:''); }
-function listCard(title, rows, emptyText, hint){
+function listCardTable(title, rows, emptyText, hint){
   return `<div class="card" style="overflow-x:auto;"><h4>${title}</h4>${hint?`<div class="muted" style="font-size:11px;margin-bottom:4px;">${hint}</div>`:''}
     ${rows.length? `<table><tbody>${rows.map((r,i)=>`<tr style="${r.click?'cursor:pointer;':''}" ${r.click?`onclick="${r.click}"`:''}><td style="width:22px;color:var(--sub);">${i+1}</td><td class="team-cell" style="white-space:normal;">${r.left}</td><td style="text-align:right;white-space:nowrap;font-weight:600;">${r.right}</td></tr>`).join('')}</tbody></table>` : `<div class="muted">${emptyText||'Nothing yet.'}</div>`}</div>`;
+}
+function listCard(title, rows, emptyText, hint){
+  (App._lists=App._lists||{})[title]={rows,hint};
+  const more=rows.length>5?`<button class="btn small" style="margin-top:6px;" data-list="${esc(title)}" onclick="openFullList(this.dataset.list)">Show all ${rows.length}</button>`:'';
+  const card=listCardTable(title, rows.slice(0,5), emptyText, hint), end=card.lastIndexOf('</div>');
+  return card.slice(0,end)+more+card.slice(end);
+}
+function openFullList(key){
+  // the attribute comes back with entities decoded, so match on the escaped form
+  const k=Object.keys(App._lists).find(t=>t===key||esc(t)===esc(key)); if(!k) return;
+  const L=App._lists[k];
+  openModal(`<div class="modal-head"><strong>${k}</strong><button class="btn small" style="margin-left:auto;" onclick="closeModal()">\u2715 Close</button></div><div class="modal-body">${listCardTable('Full ranking',L.rows,'',L.hint)}</div>`,'wide');
+}
+function extraStatLists(pool){
+  const t=App.current, reg=t.games.filter(isRegularSeasonGame);
+  const made=t.settings.playoffs.enabled?computeMadeSet(standingsRows(t.teams,reg,false),reg):new Set();
+  const list=pool.filter(g=>g.homeScore!=null).sort((a,b)=>(a.week||0)-(b.week||0));
+  const rec=a=>{ const w=a.filter(x=>x.my>x.op).length, l=a.filter(x=>x.my<x.op).length, tie=a.length-w-l; return {gp:a.length,w,l,tie,pct:a.length?(w+tie/2)/a.length:0}; };
+  const all={};
+  t.teams.forEach(tm=>all[tm.id]=list.filter(g=>g.home===tm.id||g.away===tm.id).map(g=>{ const home=g.home===tm.id; return {g,home,opp:home?g.away:g.home,my:home?g.homeScore:g.awayScore,op:home?g.awayScore:g.homeScore}; }));
+  const pct={}; t.teams.forEach(tm=>pct[tm.id]=rec(all[tm.id]).pct);
+  const avg=a=>a.length?a.reduce((n,x)=>n+x,0)/a.length:0;
+  const rows=(fn,dir)=>t.teams.map(tm=>({tm,v:fn(all[tm.id],tm)})).filter(x=>x.v).sort((a,b)=>dir*(b.v[0]-a.v[0])).map(x=>({left:`${teamBadgeHtml(x.tm.id)}${esc(x.tm.name)} <span class="muted" style="font-size:11px;">${x.v[2]||''}</span>`,right:x.v[1],click:`openTeamModal('${x.tm.id}')`}));
+  const split=test=>a=>{ const r=rec(a.filter(test)); return r.gp?[r.pct, r.pct.toFixed(3), `${r.w}-${r.l}${r.tie?'-'+r.tie:''}`]:null; };
+  const num=(fn,show)=>a=>{ if(!a.length) return null; const v=fn(a); return [v, show?show(v):v.toFixed(2), `${a.length} games`]; };
+  const sign=v=>(v>0?'+':'')+v.toFixed(2);
+  const card=(title,fn,dir,hint)=>listCard(title, rows(fn,dir||1), 'Not enough games yet.', hint);
+  const expected=(x,tm)=>{ const h=computeHomeWinPct(t.settings, x.home?tm.id:x.opp, x.home?x.opp:tm.id)/100; return x.home?h:1-h; };
+  const versus=(a,tm)=>a.length?rec(a).pct-avg(a.map(x=>expected(x,tm))):null;
+  const vsList=(a,tm)=>{ const v=versus(a,tm); return v==null?null:[v,sign(v),'win % compared with skill forecast']; };
+  const trend=a=>{ if(a.length<6) return null; const h=Math.floor(a.length/2), v=rec(a.slice(h)).pct-rec(a.slice(0,h)).pct; return [v,sign(v),'second half vs first half']; };
+  const gap=a=>{ const h=a.filter(x=>x.home), r=a.filter(x=>!x.home); if(!h.length||!r.length) return null; const v=rec(h).pct-rec(r).pct; return [Math.abs(v),sign(v),'home minus away win %']; };
+  const margins=a=>a.map(x=>x.my-x.op);
+  const spread=a=>{ const m=margins(a), mu=avg(m); return Math.sqrt(avg(m.map(x=>(x-mu)**2))); };
+  // period lists use only games with recorded period scores
+  const periods=a=>a.map(x=>{ const ps=periodScoresFor(x.g); return ps?{mine:x.home?ps.home:ps.away,theirs:x.home?ps.away:ps.home,x}:null; }).filter(Boolean);
+  const sum=a=>a.reduce((n,v)=>n+(+v||0),0);
+  const half=second=>a=>{ const p=periods(a); if(!p.length) return null; const v=avg(p.map(q=>{ const c=Math.ceil(q.mine.length/2); return sum(second?q.mine.slice(c):q.mine.slice(0,c)); })); return [v,v.toFixed(2),`${p.length} games`]; };
+  const swing=comeback=>a=>{ const p=periods(a); if(!p.length) return null; const v=p.filter(q=>{ let d=0, seen=false; q.mine.slice(0,-1).forEach((m,i)=>{ d+=m-q.theirs[i]; if(comeback?d<0:d>0) seen=true; }); return seen && (comeback?q.x.my>q.x.op:q.x.my<q.x.op); }).length; return [v,v,`${p.length} games`]; };
+  const cards=[
+    card('Best record vs playoff teams',split(x=>made.has(x.opp))),
+    card('Best record vs teams above .500',split(x=>pct[x.opp]>0.5)),
+    card('Worst record vs teams above .500',split(x=>pct[x.opp]>0.5),-1),
+    card('Best record vs teams below .500',split(x=>pct[x.opp]<0.5)),
+    card('Worst record vs teams below .500',split(x=>pct[x.opp]<0.5),-1),
+    card('Best overtime record',split(x=>x.g.ot)),
+    card('Best regulation record',split(x=>!x.g.ot&&!x.g.pk)),
+    card('Worst offense',num(a=>avg(a.map(x=>x.my))),-1),
+    card('Worst defense',num(a=>avg(a.map(x=>x.op)))),
+    card('Best goal differential',num(a=>sum(margins(a)),v=>(v>0?'+':'')+v)),
+    card('Best differential per game',num(a=>avg(margins(a)),sign)),
+    card('Most consistent',num(spread),-1,'Smallest swing in game margins.'),
+    card('Least consistent',num(spread)),
+    card('Most improved',trend),
+    card('Biggest decline',trend,-1),
+    card('Biggest overachievers',vsList),
+    card('Biggest underachievers',vsList,-1),
+    card('Biggest home/away differences',gap),
+    card('Most shutouts',num(a=>a.filter(x=>x.op===0).length,v=>v)),
+    card('Toughest opponents faced',num(a=>avg(a.map(x=>pct[x.opp])),v=>v.toFixed(3))),
+    card('Best first-half scoring',half(false),1,'Needs recorded period scores.'),
+    card('Best second-half scoring',half(true),1,'Needs recorded period scores.'),
+    card('Most comeback wins',swing(true),1,'Needs recorded period scores.'),
+    card('Most blown leads',swing(false),1,'Needs recorded period scores.')
+  ];
+  return `<h4 style="margin:6px 0 0;">More team rankings</h4><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">${cards.join('')}</div>`;
 }
 function renderRecordsLists(){
   const t=App.current, S=App.statsSel, pool=recordsGamePool();
   if(!pool.length) return '<div class="empty">Play some games and the records will fill in here.</div>';
-  const N=5, nm=id=>esc(teamName(id)), badge=id=>teamBadgeHtml(id);
+  const N=1000, nm=id=>esc(teamName(id)), badge=id=>teamBadgeHtml(id);
   const gm=(g)=>{ const aw=g.awayScore>g.homeScore; return {w:aw?g.away:g.home, l:aw?g.home:g.away, ws:aw?g.awayScore:g.homeScore, ls:aw?g.homeScore:g.awayScore, margin:Math.abs(g.homeScore-g.awayScore), total:g.homeScore+g.awayScore, tie:g.homeScore===g.awayScore}; };
   const open=g=>`openGameModal('${g.id}')`;
   // streaks + running pct (for upsets)
   const results={}; t.teams.forEach(tm=>results[tm.id]=[]);
-  const pct={}, upsets=[]; t.teams.forEach(tm=>pct[tm.id]={w:0,n:0});
+  const pct={}, upsets=[], elo={}; t.teams.forEach(tm=>{ pct[tm.id]={w:0,n:0}; elo[tm.id]=tm.skillLevel!=null?tm.skillLevel:500; });
   pool.forEach(g=>{
     const x=gm(g);
     const pre=id=>pct[id].n? pct[id].w/pct[id].n : null;
-    if(!x.tie && pct[x.w].n>=3 && pct[x.l].n>=3){
-      const pw=pre(x.w), pl=pre(x.l);
-      if(pl>pw) upsets.push({g, x, pw, pl, score:pl-pw, ww:pct[x.w].w+'-'+(pct[x.w].n-pct[x.w].w), lw:pct[x.l].w+'-'+(pct[x.l].n-pct[x.l].w)});
-    }
     [[g.home,g.homeScore,g.awayScore],[g.away,g.awayScore,g.homeScore]].forEach(([id,my,op])=>{
       if(!results[id]) return;
       const r = my>op?'W':my<op?'L':'T'; results[id].push({r, wk:gameLabel(g)});
@@ -7522,13 +8460,28 @@ function renderRecordsLists(){
   const winStreaks=teamRows.filter(r=>r.w.best>0).sort((a,b)=>b.w.best-a.w.best).slice(0,N).map(r=>({left:`${badge(r.tm.id)}${nm(r.tm.id)} <span class="muted" style="font-size:11px;">${r.w.from}${r.w.from!==r.w.to?' \u2192 '+r.w.to:''}${r.w.active===r.w.best?' \u00b7 active':''}</span>`, right:r.w.best+' W', click:tmClick(r.tm.id)}));
   const loseStreaks=teamRows.filter(r=>r.l.best>0).sort((a,b)=>b.l.best-a.l.best).slice(0,N).map(r=>({left:`${badge(r.tm.id)}${nm(r.tm.id)} <span class="muted" style="font-size:11px;">${r.l.from}${r.l.from!==r.l.to?' \u2192 '+r.l.to:''}${r.l.active===r.l.best?' \u00b7 active':''}</span>`, right:r.l.best+' L', click:tmClick(r.tm.id)}));
   const hot=teamRows.filter(r=>r.n>=3).map(r=>{ const last=results[r.tm.id].slice(-5); return {tm:r.tm, w:last.filter(x=>x.r==='W').length, n:last.length, seq:last.map(x=>x.r).join('')}; }).sort((a,b)=>b.w/b.n-a.w/a.n || b.w-a.w).slice(0,N).map(r=>({left:`${badge(r.tm.id)}${nm(r.tm.id)} <span class="muted" style="font-size:11px;">${r.seq}</span>`, right:`${r.w}-${r.n-r.w}`, click:tmClick(r.tm.id)}));
-  const gl=(g)=>{ const x=gm(g); return `${badge(x.w)}<strong>${nm(x.w)}</strong> ${x.ws}\u2013${x.ls} ${badge(x.l)}${nm(x.l)}${g.ot?' (OT)':''}${g.pk?' (PK)':''} <span class="muted" style="font-size:11px;">${gameLabel(g)}</span>`; };
+  const gl=(g)=>{ const x=gm(g); return `${badge(x.w)}<strong>${nm(x.w)}</strong> ${x.ws}\u2013${x.ls} ${badge(x.l)}${nm(x.l)}${g.ot?' ('+otLabel(g)+')':''}${g.pk?' (PK)':''} <span class="muted" style="font-size:11px;">${gameLabel(g)}</span>`; };
   const decided=pool.filter(g=>g.homeScore!==g.awayScore);
   const blowouts=decided.slice().sort((a,b)=>gm(b).margin-gm(a).margin).slice(0,N).map(g=>({left:gl(g), right:'+'+gm(g).margin, click:open(g)}));
   const closest=decided.slice().sort((a,b)=>gm(a).margin-gm(b).margin || gm(b).total-gm(a).total).slice(0,N).map(g=>({left:gl(g), right:'+'+gm(g).margin, click:open(g)}));
   const shootouts=pool.slice().sort((a,b)=>gm(b).total-gm(a).total).slice(0,N).map(g=>({left:gl(g), right:gm(g).total+' pts', click:open(g)}));
   const lowest=pool.slice().sort((a,b)=>gm(a).total-gm(b).total).slice(0,N).map(g=>({left:gl(g), right:gm(g).total+' pts', click:open(g)}));
-  const upsetRows=upsets.sort((a,b)=>b.score-a.score).slice(0,N).map(u=>({left:`${badge(u.x.w)}<strong>${nm(u.x.w)}</strong> (${u.ww}) beat ${badge(u.x.l)}${nm(u.x.l)} (${u.lw}) <span class="muted" style="font-size:11px;">${u.x.ws}\u2013${u.x.ls} \u00b7 ${gameLabel(u.g)}</span>`, right:'+'+Math.round(u.score*100)+'% gap', click:open(u.g)}));
+  // Upsets: judge both teams on their whole body of work (not just the games before), so week 1 gets no advantage
+  const body={}; t.teams.forEach(tm=>body[tm.id]={w:0,l:0,t:0});
+  pool.forEach(g=>{ const x=gm(g); if(!body[x.w]||!body[x.l]) return; if(x.tie){ body[x.w].t++; body[x.l].t++; } else { body[x.w].w++; body[x.l].l++; } });
+  const strength=(id,won)=>{ const r=body[id], w=r.w-(won?1:0), l=r.l-(won?0:1), n=w+l+r.t;   // leave this game out
+    const tm=teamById(id), skill=(tm&&tm.skillLevel!=null?tm.skillLevel:500)/1000;
+    return clamp(0.75*(w+r.t/2+2)/(n+4)+0.25*skill, 0.05, 0.95); };
+  const topMargin=Math.max(1,...pool.map(g=>gm(g).margin));
+  pool.forEach(g=>{
+    const x=gm(g); if(x.tie||!body[x.w]||!body[x.l]) return;
+    const sw=strength(x.w,true), sl=strength(x.l,false); if(sl-sw<0.03) return;
+    const venue=x.w===g.home?0.03:-0.03;
+    const chance=clamp(sw*(1-sl)/(sw*(1-sl)+sl*(1-sw))+venue, 0.01, 0.49);
+    const rec=id=>{ const r=body[id]; return r.w+'-'+r.l+(r.t?'-'+r.t:''); };
+    upsets.push({g, x, chance, score:(0.5-chance)*(1+0.25*x.margin/topMargin), ww:rec(x.w), lw:rec(x.l)});
+  });
+  const upsetRows=upsets.sort((a,b)=>b.score-a.score).slice(0,N).map(u=>({left:`${badge(u.x.w)}<strong>${nm(u.x.w)}</strong> (${u.ww}) beat ${badge(u.x.l)}${nm(u.x.l)} (${u.lw}) <span class="muted" style="font-size:11px;">${u.x.ws}\u2013${u.x.ls} \u00b7 ${gameLabel(u.g)}</span>`, right:Math.round(u.chance*100)+'% chance', click:open(u.g)}));
   const perf=[]; pool.forEach(g=>{ perf.push({id:g.home, pf:g.homeScore, pa:g.awayScore, g}); perf.push({id:g.away, pf:g.awayScore, pa:g.homeScore, g}); });
   const bestOff=perf.slice().sort((a,b)=>b.pf-a.pf).slice(0,N).map(p=>({left:`${badge(p.id)}${nm(p.id)} <span class="muted" style="font-size:11px;">vs ${nm(p.id===p.g.home?p.g.away:p.g.home)} \u00b7 ${gameLabel(p.g)}</span>`, right:p.pf, click:open(p.g)}));
   const bestDef=perf.slice().sort((a,b)=>a.pa-b.pa || b.pf-a.pf).slice(0,N).map(p=>({left:`${badge(p.id)}${nm(p.id)} <span class="muted" style="font-size:11px;">vs ${nm(p.id===p.g.home?p.g.away:p.g.home)} \u00b7 ${gameLabel(p.g)}</span>`, right:p.pa+' allowed', click:open(p.g)}));
@@ -7555,7 +8508,7 @@ function renderRecordsLists(){
   let climbs=[], falls=[];
   if(S.recScope!=='playoffs'){
     const ser=weeklySeries();
-    const moves=[]; t.teams.forEach(tm=>{ const p=ser.byTeam[tm.id]?ser.byTeam[tm.id].place:[]; for(let i=1;i<p.length;i++) moves.push({tm, delta:p[i-1]-p[i], from:p[i-1], to:p[i], wk:ser.weeks[i]}); });
+    const moves=[]; t.teams.forEach(tm=>{ const p=ser.byTeam[tm.id]?ser.byTeam[tm.id].place:[]; for(let i=Math.max(1,Math.ceil(p.length/3));i<p.length;i++) moves.push({tm, delta:p[i-1]-p[i], from:p[i-1], to:p[i], wk:ser.weeks[i]}); });
     const fmt=m=>({left:`${badge(m.tm.id)}${nm(m.tm.id)} <span class="muted" style="font-size:11px;">${ordinal(m.from)} \u2192 ${ordinal(m.to)} \u00b7 Wk ${m.wk}</span>`, right:(m.delta>0?'\u25b2 ':'\u25bc ')+Math.abs(m.delta), click:tmClick(m.tm.id)});
     climbs=moves.filter(m=>m.delta>0).sort((a,b)=>b.delta-a.delta).slice(0,N).map(fmt);
     falls=moves.filter(m=>m.delta<0).sort((a,b)=>a.delta-b.delta).slice(0,N).map(fmt);
@@ -7568,7 +8521,7 @@ function renderRecordsLists(){
     <h4 style="margin:6px 0 0;">Streaks &amp; form</h4>
     ${grid([listCard('\ud83d\udd25 Longest win streaks',winStreaks,'No wins yet.'), listCard('\ud83e\uddca Longest losing streaks',loseStreaks,'No losses yet.'), listCard('\ud83d\udcc8 Hottest right now (last 5)',hot,'Need a few games first.')])}
     <h4 style="margin:6px 0 0;">Best games</h4>
-    ${grid([listCard('\ud83d\udca5 Largest margins of victory',blowouts,'No decided games.'), listCard('\ud83d\ude2c Closest finishes',closest,'No decided games.'), listCard('\ud83c\udfaf Biggest upsets',upsetRows,'No upsets yet (needs 3+ games for both teams).','Measured by the gap in the two teams\' win % going into the game.'), listCard('\ud83c\udf86 Highest-scoring games',shootouts), listCard('\ud83e\uddf1 Lowest-scoring games',lowest), listCard('\ud83d\ude80 Best single-game offense',bestOff), listCard('\ud83d\udee1\ufe0f Best single-game defense',bestDef)])}
+    ${grid([listCard('\ud83d\udca5 Largest margins of victory',blowouts,'No decided games.'), listCard('\ud83d\ude2c Closest finishes',closest,'No decided games.'), listCard('\ud83c\udfaf Biggest upsets',upsetRows,'No upsets yet.','Ranked by how much weaker the winner was over the whole season (record and skill), where it was played and the margin. Records shown are season records.'), listCard('\ud83c\udf86 Highest-scoring games',shootouts), listCard('\ud83e\uddf1 Lowest-scoring games',lowest), listCard('\ud83d\ude80 Best single-game offense',bestOff), listCard('\ud83d\udee1\ufe0f Best single-game defense',bestDef)])}
     <h4 style="margin:6px 0 0;">Teams</h4>
     ${grid([listCard('\u2694\ufe0f Best offense (per game)',topOff), listCard('\ud83e\uddf1 Best defense (per game)',topDef), listCard('\ud83c\udfe0 Best home records',bestHome), listCard('\u2708\ufe0f Best road records',bestAway), listCard('\ud83e\udde0 Clutch (decided by 1 point/goal)',clutch,'No one-score games yet.'), listCard('\u23f1\ufe0f Most overtime/shootout games',otKings,'No overtime games.'), listCard('\ud83e\udde4 Most clean sheets',shutouts,'No shutouts yet.'), listCard('\ud83c\udf40 Luckiest (record beats the scoring)',lucky,'Nothing stands out yet.','Actual win % vs. what points for/against would predict.'), listCard('\ud83d\ude2d Unluckiest',unlucky,'Nothing stands out yet.')])}
     ${climbs.length?`<h4 style="margin:6px 0 0;">Movers</h4>${grid([listCard('\ud83d\ude80 Biggest one-week climbs',climbs), listCard('\ud83d\udcc9 Biggest one-week drops',falls)])}`:''}
@@ -7607,7 +8560,7 @@ function renderStats(){
   let body;
   if(!t.teams.length) body='<div class="empty">Add teams to see stats.</div>';
   else if(view==='playoffs') body=renderPlayoffStandingsTable();
-  else if(view==='lists') body=renderRecordsLists()+renderStatsTable();
+  else if(view==='lists') body=renderRecordsLists()+(recordsGamePool().length?extraStatLists(recordsGamePool()):'')+renderStatsTable();
   else body=renderTimeGraph()+renderScatter();
   return `<div class="col">
     <div class="row">${tabBtn('graphs','\ud83d\udcc8 Graphs')}${tabBtn('lists','\ud83d\udccb Lists &amp; Records')}${tabBtn('playoffs','\ud83c\udfc6 Playoff Standings')}</div>
@@ -8016,6 +8969,151 @@ function undoScheduleShuffle(){
   App.current.games.forEach(g=>{ const s=snap[g.id]; if(s){ g.week=s.week; g.date=s.date; g.time=s.time; } });
   App._undoSchedule=null; scheduleSave(); renderTab(); showToast('Schedule order restored');
 }
+// Re-deals weeks so each team gets as few byes as possible (or the number asked for)
+function packWeeks(games){
+  const t=App.current, deg={};
+  games.forEach(g=>{ deg[g.home]=(deg[g.home]||0)+1; deg[g.away]=(deg[g.away]||0)+1; });
+  const maxDeg=Math.max(0,...Object.values(deg)), half=Math.floor(t.teams.length/2);
+  if(!maxDeg||!half) return;
+  const least=Math.max(maxDeg, Math.ceil(games.length/half));
+  const want=Math.max(least, maxDeg+(t.settings.byesPerTeam||0));
+  const began=Date.now();
+  for(let tries=0;tries<200;tries++){
+    // retry the tightest size for a few seconds before allowing one more week
+    const k=want+(Date.now()-began<4000?0:1+Math.floor(tries/40));
+    const at={}; t.teams.forEach(x=>at[x.id]=Array(k));
+    const queue=shuffleArr(games.slice()), color=new Map();
+    let steps=games.length*200+5000;
+    while(queue.length && steps-->0){
+      const g=queue.pop(); let u=g.home, v=g.away;
+      const free=[]; for(let c=0;c<k;c++) if(!at[u][c]&&!at[v][c]) free.push(c);
+      let c;
+      if(free.length) c=free[Math.floor(Math.random()*free.length)];
+      else {
+        // swap two colors along a chain of games to open a shared week
+        const openAt=x=>{ const o=[]; for(let i=0;i<k;i++) if(!at[x][i]) o.push(i); return o; };
+        const ou=openAt(u), ov=openAt(v); let found=false;
+        for(let tryNo=0;tryNo<8&&!found;tryNo++){
+          const al=ou[Math.floor(Math.random()*ou.length)], be=ov[Math.floor(Math.random()*ov.length)];
+          const path=[]; let x=v, col=al;
+          while(at[x][col]&&path.length<=games.length){ const e=at[x][col]; path.push(e); x=e.home===x?e.away:e.home; col=col===al?be:al; }
+          if(x===u) continue;
+          const next=path.map(e=>color.get(e)===al?be:al);
+          path.forEach(e=>{ const c0=color.get(e); at[e.home][c0]=at[e.away][c0]=undefined; });
+          path.forEach((e,i)=>{ at[e.home][next[i]]=at[e.away][next[i]]=e; color.set(e,next[i]); });
+          c=al; found=true;
+        }
+        if(!found){
+        if(Math.random()<0.5){ const x=u; u=v; v=x; }
+        const open=[]; for(let i=0;i<k;i++) if(!at[u][i]) open.push(i);
+        c=open[Math.floor(Math.random()*open.length)];
+        const out=at[v][c];
+        at[out.home][c]=at[out.away][c]=undefined; color.delete(out); queue.unshift(out);
+        }
+      }
+      at[g.home][c]=at[g.away][c]=g; color.set(g,c);
+    }
+    if(!queue.length){ games.forEach(g=>g.week=color.get(g)+1); return; }
+  }
+}
+function byeSummaryHtml(){
+  const t=App.current, weeks={};
+  t.games.filter(g=>!g.isPlayoff&&!g.isTiebreakerGame).forEach(g=>{ (weeks[g.week]=weeks[g.week]||new Set()).add(g.home).add(g.away); });
+  const rows=Object.keys(weeks).map(Number).sort((a,b)=>a-b).map(w=>[w, t.teams.filter(x=>!weeks[w].has(x.id))]).filter(x=>x[1].length);
+  if(!rows.length) return '';
+  return `<details class="card"><summary><strong>Byes by week</strong></summary>${rows.map(([w,list])=>`<div style="margin-top:6px;"><strong>Week ${w}:</strong> ${list.map(x=>teamBadgeHtml(x.id)+esc(x.name)).join(', ')}</div>`).join('')}</details>`;
+}
+function seriesRecordHtml(a, b, games){
+  const played=games.filter(g=>g.homeScore!=null).sort((x,y)=>(x.week||0)-(y.week||0));
+  if(!a||!b||!played.length) return '';
+  const winner=g=>g.homeScore===g.awayScore?null:g.homeScore>g.awayScore?g.home:g.away;
+  const wa=played.filter(g=>winner(g)===a).length, wb=played.filter(g=>winner(g)===b).length, ties=played.length-wa-wb;
+  const last=winner(played[played.length-1]);
+  const lead=wa===wb?`Series tied ${wa}\u2013${wb}`:`<strong>${esc(teamName(wa>wb?a:b))}</strong> leads the series ${Math.max(wa,wb)}\u2013${Math.min(wa,wb)}`;
+  return `<div style="margin-top:8px;">${lead}${ties?` (${ties} tied)`:''}. ${last?`<strong>${esc(teamName(last))}</strong> won the latest meeting.`:'The latest meeting was a tie.'}</div>`;
+}
+// Makes each team's home and away counts equal, or one apart. Only unplayed games are flipped.
+function balanceHomeAway(games){
+  const flip=g=>{ const h=g.home; g.home=g.away; g.away=h; };
+  const open=games.filter(g=>g.homeScore==null);
+  // split repeat meetings evenly between the two teams
+  const pairs={};
+  games.slice().sort((a,b)=>a.week-b.week).forEach(g=>{
+    const k=[g.home,g.away].sort().join('|'), p=pairs[k]||(pairs[k]={});
+    if(g.homeScore==null && (p[g.home]||0)>(p[g.away]||0)) flip(g);
+    p[g.home]=(p[g.home]||0)+1;
+  });
+  const bal={};
+  games.forEach(g=>{ bal[g.home]=(bal[g.home]||0)+1; bal[g.away]=(bal[g.away]||0)-1; });
+  // reverse a chain of games running from a team with too many home games to one with too few
+  for(let moved=true; moved;){
+    moved=false;
+    const from={}; open.forEach(g=>(from[g.home]=from[g.home]||[]).push(g));
+    for(const u of Object.keys(bal).sort((a,b)=>bal[b]-bal[a])){
+      const via={[u]:null}, queue=[u]; let end=null;
+      while(queue.length&&end==null){
+        for(const g of from[queue.shift()]||[]){
+          const v=g.away; if(v in via) continue;
+          via[v]=g; if(bal[u]-bal[v]>2){ end=v; break; } queue.push(v);
+        }
+      }
+      if(end==null) continue;
+      for(let v=end; via[v];){ const g=via[v]; v=g.home; flip(g); }
+      bal[u]-=2; bal[end]+=2; moved=true; break;
+    }
+  }
+}
+// Series keep their home team, so whole blocks are flipped instead of single games
+function balanceSeries(games){
+  const blocks=[], last={};
+  games.slice().sort((a,b)=>a.week-b.week).forEach(g=>{
+    const k=[g.home,g.away].sort().join('|');
+    if(last[k]&&last[k][0].home===g.home) last[k].push(g); else blocks.push(last[k]=[g]);
+  });
+  const bal={};
+  games.forEach(g=>{ bal[g.home]=(bal[g.home]||0)+1; bal[g.away]=(bal[g.away]||0)-1; });
+  for(let pass=0,moved=true; moved&&pass<50; pass++){
+    moved=false;
+    blocks.forEach(b=>{
+      const h=b[0].home, a=b[0].away, n=b.length;
+      if(b.every(g=>g.homeScore==null) && bal[h]-bal[a]>2*n){ b.forEach(g=>{ g.home=a; g.away=h; }); bal[h]-=2*n; bal[a]+=2*n; moved=true; }
+    });
+  }
+}
+function balanceScheduleNow(){
+  const reg=App.current.games.filter(g=>!g.isPlayoff&&!g.isTiebreakerGame);
+  if(!reg.some(g=>g.homeScore==null)){ showToast('No unplayed games to change'); return; }
+  balanceHomeAway(reg); scheduleSave(); renderTab(); showToast('Home and away games balanced');
+}
+function shuffleMatchups(games){
+  const t=App.current, groups={};
+  t.teams.forEach(x=>{ const k=(x.conference||'')+'|'+(x.division||''); (groups[k]=groups[k]||[]).push(x.id); });
+  const key=(a,b)=>a<b?a+'~'+b:b+'~'+a;
+  const count=list=>{ const m={}; list.forEach(([a,b])=>{ const k=key(a,b); m[k]=(m[k]||0)+1; }); return m; };
+  const before=count(games.map(g=>[g.home,g.away])), sig=m=>JSON.stringify(Object.entries(m).sort());
+  for(let n=0;n<300;n++){
+    const map={};
+    Object.values(groups).forEach(ids=>{ const mix=shuffleArr(ids.slice()); ids.forEach((id,i)=>map[id]=mix[i]); });
+    const after=count(games.map(g=>[map[g.home]||g.home, map[g.away]||g.away]));
+    // rivals must still meet at least as often as before
+    if((t.rivalries||[]).some(r=>(after[key(r.a,r.b)]||0)<(before[key(r.a,r.b)]||0))) continue;
+    if(sig(after)===sig(before)) continue;
+    games.forEach(g=>{ g.home=map[g.home]||g.home; g.away=map[g.away]||g.away; });
+    return true;
+  }
+  return false;
+}
+function randomizeMatchups(){
+  const reg=regularGamesForShuffle();
+  if(!reg.length){ showToast('Create a schedule first'); return; }
+  if(reg.some(g=>g.homeScore!=null)){ showToast('Matchups can only be randomized before any scores are entered'); return; }
+  confirmAction('Draw new matchups for the whole season? Games per division and conference stay the same.', ()=>{
+    const ok=shuffleMatchups(reg);
+    if(ok) scheduleSave();
+    renderTab();
+    showToast(ok?'New matchups drawn':'No other matchups are possible: every team already plays the same opponents equally');
+  });
+}
 function shuffleWeeks(){
   const reg=regularGamesForShuffle();
   const weekNums=[...new Set(reg.map(g=>g.week))].sort((a,b)=>a-b);
@@ -8116,6 +9214,10 @@ function toggleSelectRow(id, cb){
 }
 
 /* ---------------------------- game window: insights load after the window opens ---------------------------- */
+function showOutlook(btn){
+  const slot=btn.parentElement; btn.disabled=true; btn.textContent='Calculating\u2026';
+  setTimeout(()=>{ App._outlookAsked=true; try{ slot.innerHTML=App._outlookStage(); } finally { App._outlookAsked=false; } }, 30);
+}
 function runInsightStages(boxId, stages, token){
   const box=document.getElementById(boxId); if(!box) return;
   if(!stages.length){ box.innerHTML=''; return; }
@@ -8126,7 +9228,7 @@ function runInsightStages(boxId, stages, token){
     if(App._insightToken!==token || !document.getElementById(boxId)) return;   // window closed or replaced
     if(i>=stages.length){ const st=document.getElementById(boxId+'_status'); if(st) st.remove(); return; }
     const slot=document.getElementById(boxId+'_'+i);
-    try{ if(slot) slot.innerHTML=stages[i](); }catch(e){ console.error(e); }
+    try{ if(slot){ slot.innerHTML=stages[i](); if(slot.querySelector('[data-outlook]')) App._outlookStage=stages[i]; } }catch(e){ console.error(e); }
     i++; setTimeout(step, 12);
   }
   setTimeout(step, 30);
@@ -8149,12 +9251,16 @@ function insightStagesFor(kind,id){
 }
 function loadInsights(kind,id){
   const token=App._insightToken=(App._insightToken||0)+1;
-  runInsightStages('gmInsights', insightStagesFor(kind,id), token);
+  runInsightStages('gmInsights', asOfStages(kind,id), token);
+}
+function asOfStages(kind,id){
+  if(kind!=='game') return insightStagesFor(kind,id);
+  return asOfGame(id, ()=>insightStagesFor(kind,id)).map(stage=>()=>asOfGame(id, stage));
 }
 function startInsights(kind,id){
   const token=App._insightToken=(App._insightToken||0)+1;
   const G=App.prefs.perf.game;
-  if(G.mode==='auto') runInsightStages('gmInsights', insightStagesFor(kind,id), token);
+  if(G.mode==='auto') runInsightStages('gmInsights', asOfStages(kind,id), token);
 }
 
 /* ---------------------------- legacy: bulk past winners ---------------------------- */
