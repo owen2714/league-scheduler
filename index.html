@@ -314,6 +314,16 @@
 @media(max-width:420px){.mu-scores{font-size:30px;gap:10px;} .mu-logo{width:44px;height:44px;font-size:13px;}}
 .mu-scores{gap:14px;align-items:center;} .mu-dash{opacity:.35;font-weight:400;font-size:.7em;}
 @media(max-width:420px){.mu-scores{gap:10px;}}
+.sched-side div:has(> .gamerow2){display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;padding:6px;}
+.sched-side div:has(> .gamerow2) > :not(.gamerow2){grid-column:1/-1;}
+.sched-side .gamerow2{border:1px solid var(--line);border-radius:8px;min-width:0;padding:6px;}
+.sched-side .gamerow2 .toprow{flex-wrap:wrap;row-gap:2px;} .sched-side .gamerow2 .meta .pill{display:none;} .sched-side .gamerow2 .teamline{font-size:12px;gap:4px;} .sched-side .gamerow2 .teamline .muted{display:none;}
+.sched-center .gamerow2 .toprow + div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch;}
+.sched-center .gamerow2 .teamline{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;}
+.sched-center .gamerow2 .teamline:last-child{flex-direction:row-reverse;text-align:right;}
+.sched-center .gamerow2 .teamline>span:first-child{min-width:0;overflow-wrap:anywhere;}
+.sched-center .gamerow2 .teamline>span:last-child{font-size:22px;font-weight:800;}
+.sched-center .gamerow2 .teamline .muted{display:block;font-size:10px;}
 </style>
 </head>
 <body>
@@ -2437,9 +2447,10 @@ function gameRowSummary(g,teamId){
   const opp = t.teams.find(x=>x.id===(g.home===teamId?g.away:g.home));
   const home = g.home===teamId;
   const score = g.homeScore!=null ? `${g.homeScore===g.awayScore?'T':(g.homeScore>g.awayScore)===!!home?'W':'L'} ${home?g.homeScore:g.awayScore} - ${home?g.awayScore:g.homeScore}${g.ot?' ('+otLabel(g)+')':''}${g.pk?' (PK)':''}` : 'Not played';
-  return `<div class="row card" style="padding:6px 10px;cursor:pointer;" onclick="closeModal();openGameModal('${g.id}')">
+  const tint=opp&&opp.color ? `border-left:6px solid ${esc(opp.color)};background:linear-gradient(90deg, color-mix(in srgb, ${esc(opp.color)} 38%, transparent), transparent 75%);` : '';
+  return `<div class="row card" style="padding:6px 10px;cursor:pointer;${tint}" onclick="closeModal();openGameModal('${g.id}')">
     <span class="muted" style="width:44px;">${g.isPlayoff?'PO':(g.isTiebreakerGame?'TB':'Wk '+g.week)}</span>
-    <span style="flex:1;">${home?'vs':'@'} ${esc(opp?opp.name:'TBD')}</span>
+    <span style="flex:1;">${home?'vs':'@'} ${opp?teamBadgeHtml(opp.id):''}${esc(opp?opp.name:'TBD')}</span>
     ${g.isPlayoff?seriesScorePill(g):''}<span>${score}</span>
   </div>`;
 }
@@ -2616,7 +2627,8 @@ function renderSchedule(){
   </div>`;
 }
 function renderScheduleBody(fmt, games){
-  return byeSummaryHtml()+renderScheduleGames(fmt, games);
+  const side=schedLayout()==='side';
+  return sizeControlHtml('schedule')+`<div class="row" style="gap:6px;flex-wrap:wrap;">${[['stack','\u2b0d Vertical list'],['side','\u2b0c Side by side'],['center','\u25c0 Score in middle \u25b6']].map(([v,l])=>`<button class="btn small ${schedLayout()===v?'primary':''}" onclick="setSchedLayout('${v}')">${l}</button>`).join('')}</div>`+byeSummaryHtml()+`<div class="col ${side?'sched-side':schedLayout()==='center'?'sched-center':''}" style="zoom:${sizeOf('schedule')/100};">${renderScheduleGames(fmt, games)}</div>`;
 }
 function renderScheduleGames(fmt, games){
   if(fmt==='date') return renderScheduleByDate(games);
@@ -5014,19 +5026,20 @@ function computeTierClinchMaps(){
   const sp = relegationSpots();
   s.divisionNames.forEach((tierName, tierIdx)=>{
     const pool = t.teams.filter(x=>x.division===tierName);
-    const rows = standingsRows(pool, t.games, false);
+    const rows = standingsRows(pool, t.games.filter(isRegularSeasonGame), false);
     // Only the AUTOMATIC spots can be clinched by standings; a spot decided by a playoff is not clinched by the table.
     if(tierIdx>0) rows.forEach(r=>{ promotedMap[r.team.id]= sp.autoPromo>0 && computeClinchElimForPoolRows(r.team.id, rows, sp.autoPromo, remCount).clinched; });
     if(tierIdx<s.divisionNames.length-1){
-      const reversedRows = rows.slice().reverse();
-      rows.forEach(r=>{ relegatedMap[r.team.id]= sp.autoReleg>0 && computeClinchElimForPoolRows(r.team.id, reversedRows, sp.autoReleg, remCount).clinched; });
+      // certain to go down means it can no longer reach any of the safe places
+      const safe=rows.length-sp.autoReleg;
+      rows.forEach(r=>{ relegatedMap[r.team.id]= sp.autoReleg>0 && safe>0 && computeClinchElimForPoolRows(r.team.id, rows, safe, remCount).eliminated; });
     }
     if(rows.length){
       const leader=rows[0];
       const anyRemaining = rows.some(r=>(remCount[r.team.id]||0)>0);
       const maxPtsPerWin = Math.max(s.scoring.win,s.scoring.otWin,s.scoring.pkWin);
       if(!anyRemaining) tierChampMap[leader.team.id]=true;
-      else { const others=rows.filter(r=>r.team.id!==leader.team.id); tierChampMap[leader.team.id]=others.every(r=>(r.points+(remCount[r.team.id]||0)*maxPtsPerWin) < leader.points); }
+      else rows.forEach(r=>{ if(computeClinchElimForPoolRows(r.team.id, rows, 1, remCount).clinched) tierChampMap[r.team.id]=true; });
     }
   });
   return {promotedMap, relegatedMap, tierChampMap};
@@ -5156,7 +5169,6 @@ function renderStandings(){
   const t=App.current, s=t.settings;
   if(App.standingsTab==='ties') return `<div class="col">${standingsTabsHtml()}${renderTiebreakerTab()}</div>`;
   if(s.relegation.enabled){
-    App.standingsScope='division';
     return `
     <div class="col">
       ${standingsTabsHtml()}
@@ -5168,12 +5180,10 @@ function renderStandings(){
       ${renderStandingsBody()}
     </div>`;
   }
-  const scopes = [['league','League'],...(s.useConferences?[['conference','Conference']]:[]),...(s.noDivisions?[]:[['division','Division']]),['wildcard','Wildcard race']];
   return `
   <div class="col">
     ${standingsTabsHtml()}
     <div class="row">
-      ${scopes.map(([id,label])=>`<button class="btn ${App.standingsScope===id?'primary':''}" onclick="App.standingsScope='${id}';renderTab();">${label}</button>`).join('')}
       <span class="muted" style="margin-left:auto;font-size:11px;">Z=best league \u00b7 Y=best conf \u00b7 X=best division \u00b7 P=clinched playoff spot \u00b7 B=clinched a bye \u00b7 E=mathematically eliminated · letters only show once clinched${tiebreakLegend()}</span>
       ${tieButtonHtml()}
     </div>
@@ -5244,6 +5254,19 @@ function orderColumnsByTiebreakers(colDefs){
     return x.i-y.i;
   }).map(x=>x.c);
 }
+function schedLayout(){ try{ return App.schedLayout||localStorage.getItem('schedLayout')||'stack'; }catch(e){ return App.schedLayout||'stack'; } }
+function setSchedLayout(v){ App.schedLayout=v; try{ localStorage.setItem('schedLayout',v); }catch(e){} renderTab(); }
+const VIEW_SIZES=[40,50,60,70,85,100,115,130];
+function sizeOf(view){ const v=((App.prefs&&App.prefs.sizes)||{})[view]; return VIEW_SIZES.includes(v)?v:(()=>{ try{ return +localStorage.getItem('viewSize_'+view)||100; }catch(e){ return 100; } })(); }
+function changeSize(view, dir){
+  const i=Math.max(0,VIEW_SIZES.indexOf(sizeOf(view))), v=VIEW_SIZES[clamp(i+dir,0,VIEW_SIZES.length-1)];
+  App.prefs.sizes=Object.assign(App.prefs.sizes||{}, {[view]:v});
+  try{ localStorage.setItem('viewSize_'+view, v); }catch(e){}
+  renderTab();
+}
+function sizeControlHtml(view){
+  return `<div class="row" style="gap:6px;align-items:center;"><button class="btn small" aria-label="Smaller, fit more" onclick="changeSize('${view}',-1)">\u2212 Fit more</button><span class="muted" style="font-size:12px;">${sizeOf(view)}%</span><button class="btn small" aria-label="Larger, fit fewer" onclick="changeSize('${view}',1)">+ Bigger</button></div>`;
+}
 function standingsName(tm){
   const mode=App.current.settings.standingsNames||'full';
   if(mode==='logo') return '';
@@ -5254,10 +5277,18 @@ function standingsName(tm){
   }
   return `<span class="tn" title="${esc(tm.name)}">${esc(tm.name)}</span>`;
 }
+function standingsScopeHtml(){
+  const s=App.current.settings, conf=s.useConferences?[['conference','Conference']]:[];
+  const scopes=s.relegation.enabled
+    ? [['division','Leagues & tiers'],['league','Full league'],...conf]
+    : [['league','Full league'],...conf,...(s.noDivisions?[]:[['division','Division']]),['wildcard','Wildcard race']];
+  const cur=scopes.some(x=>x[0]===App.standingsScope)?App.standingsScope:(s.relegation.enabled?'division':'');
+  return `<div class="row" style="gap:6px;flex-wrap:wrap;">${scopes.map(([id,label])=>`<button class="btn ${cur===id?'primary':''}" onclick="App.standingsScope='${id}';renderTab();">${label}</button>`).join('')}</div>`;
+}
 function renderStandingsBody(){
   const mode=App.current.settings.standingsNames||'full';
   const opts=[['full','Full names'],['short','Short names'],['logo','Badge only']].map(([v,l])=>`<option value="${v}" ${mode===v?'selected':''}>${l}</option>`).join('');
-  return `<div class="col ${App.stFull?'st-full':''}"><div class="row st-tools"><select onchange="App.current.settings.standingsNames=this.value;scheduleSave();renderTab();">${opts}</select><button class="btn" onclick="App.stFull=!App.stFull;renderTab();">${App.stFull?'\u2715 Exit full screen':'\u26f6 Full screen'}</button></div>${renderStandingsInner()}</div>`;
+  return `<div class="col ${App.stFull?'st-full':''}">${standingsScopeHtml()}<div class="row st-tools"><select onchange="App.current.settings.standingsNames=this.value;scheduleSave();renderTab();">${opts}</select><button class="btn" onclick="App.stFull=!App.stFull;renderTab();">${App.stFull?'\u2715 Exit full screen':'\u26f6 Full screen'}</button>${sizeControlHtml('standings')}</div><div class="col" style="zoom:${sizeOf('standings')/100};">${renderStandingsInner()}</div></div>`;
 }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&App.stFull&&!document.getElementById('modalOverlay')){ App.stFull=false; renderTab(); } });
 function renderStandingsInner(){
@@ -5365,7 +5396,7 @@ function renderStandingsInner(){
     return last+n;
   }
 
-  if(s.relegation.enabled){
+  if(s.relegation.enabled && App.standingsScope!=='league' && App.standingsScope!=='conference'){
     return s.divisionNames.map((d,di)=>tableFor(t.teams.filter(x=>x.division===d), d, 0, d) + renderRelegationPlayoffSection(d, di)).join('');
   }
   if(App.standingsScope==='league') return tableFor(t.teams,'League standings', s.playoffs.enabled && s.playoffs.basis==='league' ? s.playoffs.teamsCount : 0);
@@ -7631,13 +7662,15 @@ function rankBestGames(){
   const n=rows.length, last=Math.max(1,...reg.map(g=>g.week)), avg=done.reduce((a,g)=>a+g.homeScore+g.awayScore,0)/done.length||1;
   // matters if either side finished near the playoff line or near the top
   const weight=id=>Math.max(0, cut?1-Math.abs(pos[id]-(cut-0.5))/(n/2):0, 1-pos[id]/(n/3||1));
+  const totals=done.map(g=>g.homeScore+g.awayScore), low=Math.min(...totals), spread=Math.max(1,Math.max(...totals)-low);
   return done.map(g=>{
     const margin=Math.abs(g.homeScore-g.awayScore), total=g.homeScore+g.awayScore;
     const close=Math.max(0,1-margin/Math.max(1,avg*0.35)), quality=(pct[g.home]+pct[g.away])/2*0.5+Math.min(pct[g.home],pct[g.away])*0.5;
     const late=g.isPlayoff?1:g.week/last, impact=late*(g.isPlayoff?1:(weight(g.home)+weight(g.away))/2);
-    const action=Math.min(1,total/(avg*1.6));
-    const score=Math.min(100,Math.round(100*(0.35*quality+0.25*close+0.22*impact+0.1*action+(g.ot?0.08:0))));
-    const why=[]; if(margin===0) why.push('tie'); else if(close>0.6) why.push('close finish'); if(g.ot) why.push(g.pk?'shootout':otLabel(g));
+    const action=(total-low)/spread;   // 0 for the lowest-scoring game, 1 for the highest
+    // a tie has no winner, so it ranks below a similar game that was decided
+    const score=Math.min(100,Math.round(100*(0.28*quality+0.18*(margin?close:0.3)+0.18*impact+0.31*action+(g.ot&&margin?0.07:0))*(margin?1:0.85)));
+    const why=[`${total} total`]; if(margin===0) why.push('tie'); else if(close>0.6) why.push('close finish'); if(g.ot) why.push(g.pk?'shootout':otLabel(g));
     if(quality>0.55) why.push('two strong teams'); if(g.isPlayoff) why.push('playoff game'); else if(impact>0.4) why.push('shaped the season'); if(action>0.8) why.push('high scoring');
     return {g,score,why:why.join(' \u00b7 ')};
   }).sort((a,b)=>b.score-a.score);
